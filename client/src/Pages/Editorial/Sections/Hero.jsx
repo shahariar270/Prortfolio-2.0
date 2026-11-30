@@ -104,6 +104,13 @@ export const Hero = ({ onSeeWork, onOpenQuickModal }) => {
                             >
                                 ↓ Resume
                             </a>
+                            <button
+                                type="button"
+                                className="st-editorial__btn st-editorial__btn--accent"
+                                onClick={onOpenQuickModal}
+                            >
+                                ⚡ Quick Info
+                            </button>
                         </div>
                     </div>
                 </div>
