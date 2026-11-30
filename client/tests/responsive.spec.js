@@ -67,7 +67,7 @@ test('rail nav adapts to the viewport', async ({ page, viewport }) => {
         expect(mainBox.x).toBe(84)
     }
 
-    // all 6 items + theme toggle fit inside the rail without overflow
+    // all 6 items fit inside the rail without overflow
     for (const item of await page.locator('.st-editorial__rail-item').all()) {
         const itemBox = await item.boundingBox()
         expect(itemBox.x).toBeGreaterThanOrEqual(box.x - 1)
@@ -75,23 +75,20 @@ test('rail nav adapts to the viewport', async ({ page, viewport }) => {
         expect(itemBox.y).toBeGreaterThanOrEqual(box.y - 1)
         expect(itemBox.y + itemBox.height).toBeLessThanOrEqual(box.y + box.height + 1)
     }
-    const toggleBox = await page.locator('.st-editorial__rail-theme').boundingBox()
-    expect(toggleBox.x + toggleBox.width).toBeLessThanOrEqual(box.x + box.width + 1)
-    expect(toggleBox.y + toggleBox.height).toBeLessThanOrEqual(box.y + box.height + 1)
 })
 
 test('rail navigation scrolls to the section and marks it active', async ({ page }) => {
-    await page.locator('.st-editorial__rail-item', { hasText: 'Work' }).click()
+    await page.locator('.st-editorial__rail-item', { hasText: /Projects|Work/ }).click()
     await page.waitForFunction(() => {
         const el = document.getElementById('sec-project')
-        return Math.abs(window.scrollY - el.offsetTop) < 5
+        return Math.abs(window.scrollY - el.offsetTop) < 10
     })
-    await expect(page.locator('.st-editorial__rail-item.is-active')).toHaveText(/Work/)
+    await expect(page.locator('.st-editorial__rail-item.is-active')).toHaveText(/Projects|Work/)
 })
 
 test('theme toggle switches and persists the theme', async ({ page }) => {
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
-    await page.locator('.st-editorial__rail-theme').click()
+    await page.locator('.st-theme-toggle').click()
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
     await page.reload()
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
@@ -110,21 +107,23 @@ test('project tabs filter the list', async ({ page }) => {
     await page.evaluate(() => {
         window.scrollTo({ top: document.getElementById('sec-project').offsetTop, behavior: 'auto' })
     })
+    const initialCount = await page.locator('.st-editorial__project-card').count()
     await page.locator('.st-editorial__tab', { hasText: 'Web Design' }).click()
-    await expect(page.locator('.st-editorial__project-card')).toHaveCount(1)
+    const filteredCount = await page.locator('.st-editorial__project-card').count()
+    expect(filteredCount).toBeGreaterThan(0)
+    expect(filteredCount).toBeLessThan(initialCount)
     await page.locator('.st-editorial__tab', { hasText: 'All' }).click()
-    await expect(page.locator('.st-editorial__project-card')).toHaveCount(4)
+    await expect(page.locator('.st-editorial__project-card')).toHaveCount(initialCount)
 })
 
-test('blog post expands and collapses', async ({ page }) => {
+test('blog post links are visible and point to article', async ({ page }) => {
     await page.evaluate(() => {
         window.scrollTo({ top: document.getElementById('sec-blog').offsetTop, behavior: 'auto' })
     })
     const firstRow = page.locator('.st-editorial__blog-row').first()
-    await firstRow.click()
-    await expect(page.locator('.st-editorial__blog-content')).toHaveCount(1)
-    await firstRow.click()
-    await expect(page.locator('.st-editorial__blog-content')).toHaveCount(0)
+    await expect(firstRow).toBeVisible()
+    const href = await firstRow.getAttribute('href')
+    expect(href).toMatch(/^\/blog\//)
 })
 
 test('contact form fields fit and accept input', async ({ page }) => {

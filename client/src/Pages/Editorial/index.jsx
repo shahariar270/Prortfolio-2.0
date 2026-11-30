@@ -14,6 +14,7 @@ import { Blog } from './Sections/Blog'
 import { Contact } from './Sections/Contact'
 import { fetchContent } from '../../store/slices/contentSlice'
 import { QuickInfoModal } from '../../Component/QuickInfoModal'
+import { ThemeToggle } from '../../Component/ThemeToggle'
 
 const scrollToSection = (id, behavior = 'smooth') => {
     const el = document.getElementById(id)
@@ -106,10 +107,9 @@ export const Editorial = ({ section = 'sec-home' }) => {
     return (
         <div className="st-editorial">
             <SeoHead title={seo.title} description={seo.description} />
+            <ThemeToggle isDark={isDark} onToggle={toggleTheme} />
             <RailNav
                 activeSection={activeSection}
-                isDark={isDark}
-                onToggleTheme={toggleTheme}
                 onOpenQuickModal={() => setIsQuickModalOpen(true)}
             />
             <main className="st-editorial__main">

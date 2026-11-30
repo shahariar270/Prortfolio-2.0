@@ -5,6 +5,7 @@ import SeoHead from '@Component/SeoHead'
 import { api } from '@Pages/Admin/api'
 import { fetchProjects } from '../../store/slices/projectsSlice'
 import { RailNav } from '@Pages/Editorial/RailNav'
+import { ThemeToggle } from '@Component/ThemeToggle'
 import ImageFallback from '@Component/ImageFallback'
 import { useTheme } from '../../config/theme'
 import { sanitizeHtml } from '../../utils/sanitizeHtml'
@@ -74,7 +75,8 @@ export const ProjectDetails = () => {
         return (
             <div className="st-editorial-read">
                 <SeoHead title="Loading…" description="Loading this project." noIndex />
-                <RailNav isDark={isDark} onToggleTheme={toggleTheme} />
+                <ThemeToggle isDark={isDark} onToggle={toggleTheme} />
+                <RailNav />
                 <main className="st-editorial-read__main" />
             </div>
         )
@@ -84,7 +86,8 @@ export const ProjectDetails = () => {
         return (
             <div className="st-editorial-read">
                 <SeoHead title="Project not found" description="This project is not available." noIndex />
-                <RailNav isDark={isDark} onToggleTheme={toggleTheme} />
+                <ThemeToggle isDark={isDark} onToggle={toggleTheme} />
+                <RailNav />
                 <main className="st-editorial-read__main">
                     <Link className="st-editorial-read__back" to="/project">← Back to Projects</Link>
                     <h1 className="st-editorial-read__title">This project isn't available</h1>
@@ -118,7 +121,8 @@ export const ProjectDetails = () => {
                     'Hisabox',
                 ]}
             />
-            <RailNav activeSection="sec-project" isDark={isDark} onToggleTheme={toggleTheme} />
+            <ThemeToggle isDark={isDark} onToggle={toggleTheme} />
+            <RailNav activeSection="sec-project" />
             <main className="st-editorial-read__main">
                 <div className="st-editorial-read__layout">
                     {sidebar}

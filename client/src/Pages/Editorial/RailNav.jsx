@@ -4,7 +4,7 @@ import profileImg from '../../assets/images/profile.jpg'
 import { sections } from './helper'
 import { RailIcon } from './RailIcon'
 
-export const RailNav = ({ activeSection, isDark, onToggleTheme }) => {
+export const RailNav = ({ activeSection }) => {
     return (
         <nav className="st-editorial__rail" aria-label="Section navigation">
             <HashLink
@@ -30,17 +30,6 @@ export const RailNav = ({ activeSection, isDark, onToggleTheme }) => {
                     </HashLink>
                 ))}
             </div>
-
-            <button
-                type="button"
-                role="switch"
-                aria-checked={isDark}
-                aria-label="Toggle dark mode"
-                className="st-editorial__rail-theme"
-                onClick={onToggleTheme}
-            >
-                {isDark ? '☀️' : '🌙'}
-            </button>
         </nav>
     )
 }
