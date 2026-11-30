@@ -23,7 +23,7 @@ export const Blog = () => {
     if (!loaded && status !== 'failed') {
         return (
             <section id="sec-blog" className="st-editorial__section st-editorial__blog">
-                <h2 className="st-editorial__heading">Notes</h2>
+                <h2 className="st-editorial__heading">Blog</h2>
                 <div className="st-editorial__blog-list">
                     {[1, 2, 3].map((item) => (
                         <div className="st-editorial__blog-item st-editorial__skeleton-group" key={item}>
@@ -39,11 +39,11 @@ export const Blog = () => {
 
     return (
         <section id="sec-blog" className="st-editorial__section st-editorial__blog">
-            <h2 className="st-editorial__heading">Notes</h2>
+            <h2 className="st-editorial__heading">Blog</h2>
 
             {status === 'failed' && <p className="st-editorial__blog-status">Couldn't load posts — try again shortly.</p>}
             {status !== 'failed' && posts.length === 0 && (
-                <p className="st-editorial__blog-status">No notes published yet.</p>
+                <p className="st-editorial__blog-status">No posts published yet.</p>
             )}
 
             <div className="st-editorial__blog-list">

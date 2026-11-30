@@ -5,6 +5,7 @@ import SeoHead from '@Component/SeoHead'
 import { api } from '@Pages/Admin/api'
 import { fetchPublicPosts } from '../../store/slices/postsSlice'
 import { RailNav } from '@Pages/Editorial/RailNav'
+import { ThemeToggle } from '@Component/ThemeToggle'
 import ImageFallback from '@Component/ImageFallback'
 import { useTheme } from '../../config/theme'
 import { sanitizeHtml } from '../../utils/sanitizeHtml'
@@ -80,7 +81,8 @@ export const BlogDetails = () => {
         return (
             <div className="st-editorial-read">
                 <SeoHead title="Loading…" description="Loading this note." noIndex />
-                <RailNav isDark={isDark} onToggleTheme={toggleTheme} />
+                <ThemeToggle isDark={isDark} onToggle={toggleTheme} />
+                <RailNav />
                 <main className="st-editorial-read__main" />
             </div>
         )
@@ -89,11 +91,12 @@ export const BlogDetails = () => {
     if (!post) {
         return (
             <div className="st-editorial-read">
-                <SeoHead title="Post not found" description="This note is not available." noIndex />
-                <RailNav isDark={isDark} onToggleTheme={toggleTheme} />
+                <SeoHead title="Post not found" description="This post is not available." noIndex />
+                <ThemeToggle isDark={isDark} onToggle={toggleTheme} />
+                <RailNav />
                 <main className="st-editorial-read__main">
-                    <Link className="st-editorial-read__back" to="/blog">← Back to Notes</Link>
-                    <h1 className="st-editorial-read__title">This note isn't available</h1>
+                    <Link className="st-editorial-read__back" to="/blog">← Back to Blog</Link>
+                    <h1 className="st-editorial-read__title">This post isn't available</h1>
                 </main>
             </div>
         )
@@ -121,12 +124,13 @@ export const BlogDetails = () => {
                     'MERN',
                 ]}
             />
-            <RailNav activeSection="sec-blog" isDark={isDark} onToggleTheme={toggleTheme} />
+            <ThemeToggle isDark={isDark} onToggle={toggleTheme} />
+            <RailNav activeSection="sec-blog" />
             <main className="st-editorial-read__main">
                 <div className="st-editorial-read__layout">
                     {sidebar}
                     <article className="st-editorial-read__content">
-                        <Link className="st-editorial-read__back" to="/blog">← Back to Notes</Link>
+                        <Link className="st-editorial-read__back" to="/blog">← Back to Blog</Link>
 
                         <div className="st-editorial-read__hero">
                             {post.image ? (
