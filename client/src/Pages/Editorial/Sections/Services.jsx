@@ -13,9 +13,8 @@ export const Services = () => (
         </p>
 
         <div className="st-editorial__service-grid">
-            {services.map((service, index) => (
+            {services.map((service) => (
                 <article className="st-editorial__service-card" key={service.title}>
-                    <span className="st-editorial__service-num">{pad(index + 1)}</span>
                     <h3>{service.title}</h3>
                     <p>{service.description}</p>
                     <ul>
