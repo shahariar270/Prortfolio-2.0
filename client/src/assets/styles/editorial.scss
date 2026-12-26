@@ -378,17 +378,21 @@ a {
 
     &__hero-status {
         display: inline-flex;
-        align-items: center;
+        align-items: flex-start;
         gap: 9px;
         margin: 0 0 16px 0;
         color: var(--text-secondary);
         font-size: 13px;
         font-weight: 700;
+        line-height: 1.5;
         letter-spacing: 0.08em;
         text-transform: uppercase;
 
         &::before {
             content: '';
+            flex-shrink: 0;
+            // centers the dot on the first line (line-height 1.5em, dot 8px)
+            margin-top: calc(0.75em - 4px);
             width: 8px;
             height: 8px;
             border-radius: 50%;
@@ -1808,13 +1812,19 @@ a {
             padding: 40px 16px;
         }
 
+        // start below the fixed theme toggle (top-right, ~62px tall incl.
+        // offset) so the eyebrow can use the full width
         &__hero {
-            padding: 28px 16px 24px;
+            padding: 72px 16px 24px;
         }
 
-        // keep the first lines clear of the fixed theme toggle (top-right, 40px)
         &__hero-status {
-            padding-right: 44px;
+            font-size: 11.5px;
+            letter-spacing: 0.06em;
+        }
+
+        &__hero-role {
+            font-size: 15px;
         }
 
         &__about-photo {
