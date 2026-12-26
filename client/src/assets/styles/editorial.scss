@@ -153,7 +153,7 @@ a {
         align-items: center;
         justify-content: center;
         gap: 4px;
-        width: 60px;
+        width: 70px;
         height: 52px;
         padding: 9px 0;
         border: none;
@@ -175,9 +175,14 @@ a {
         span {
             font-size: 9px;
             font-weight: 700;
-            letter-spacing: 0.06em;
+            letter-spacing: 0.03em;
             text-transform: uppercase;
+            white-space: nowrap;
             color: rgba(255, 255, 255, 0.45);
+        }
+
+        .st-editorial__rail-label--short {
+            display: none;
         }
 
         &.is-active {
@@ -651,39 +656,10 @@ a {
         letter-spacing: 0.06em;
     }
 
-    &__problem-list {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
-        gap: 18px;
-    }
-
-    &__problem {
-        padding: 22px 0 0 0;
-        border-top: 2px solid var(--color-primary);
-
-        h4 {
-            @include display-font;
-            margin: 0 0 8px 0;
-            color: var(--text-primary);
-            font-size: 17px;
-        }
-
-        p {
-            margin: 0 0 10px 0;
-            color: var(--text-secondary);
-            font-size: 15px;
-            line-height: 1.6;
-        }
-    }
-
-    &__problem-approach strong {
-        color: var(--text-primary);
-    }
-
     /* ---------- Experience ---------- */
 
     &__experience {
-        background: var(--surface);
+        background: var(--layout-bg);
     }
 
     &__experience-summary {
@@ -702,13 +678,13 @@ a {
         text-transform: uppercase;
     }
 
-    &__experience-tech {
-        margin-top: 16px;
+    &__project-tech.st-editorial__experience-tech {
+        margin-top: 18px;
     }
 
     &__process {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
         gap: 18px;
         margin: 0;
         padding: 0;
@@ -736,79 +712,16 @@ a {
         }
     }
 
-    &__principles {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
-        gap: 22px 28px;
-
-        article {
-            padding-left: 16px;
-            border-left: 2px solid var(--color-primary);
-        }
-
-        h4 {
-            @include display-font;
-            margin: 0 0 6px 0;
-            color: var(--text-primary);
-            font-size: 17px;
-        }
-
-        p {
-            margin: 0;
-            color: var(--text-secondary);
-            font-size: 15px;
-            line-height: 1.6;
-        }
-    }
-
-    /* ---------- Why work with me ---------- */
-
-    &__why {
-        background: var(--surface);
-    }
-
-    &__why-list {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
-        gap: 12px;
-        margin: 0;
-        padding: 0;
-        list-style: none;
-
-        li {
-            display: flex;
-            gap: 10px;
-            padding: 14px 16px;
-            border-radius: 12px;
-            border: 1px solid var(--border-color);
-            background: var(--surface-muted);
-            color: var(--text-primary);
-            font-size: 15px;
-            font-weight: 600;
-            line-height: 1.5;
-
-            &::before {
-                content: '✓';
-                color: var(--color-primary);
-                font-weight: 800;
-            }
-        }
-    }
-
-    &__why-closing {
+    &__about-closing {
         @include display-font;
         max-width: 720px;
-        margin: clamp(28px, 4vw, 44px) 0 0 0;
+        margin: 0;
         color: var(--text-primary);
         font-size: clamp(18px, 2vw, 22px);
         line-height: 1.5;
     }
 
     /* ---------- 03 Skills ---------- */
-
-    &__skills {
-        background: var(--surface);
-    }
 
     &__skills-list {
         display: grid;
@@ -878,7 +791,7 @@ a {
     /* ---------- 04 Projects ---------- */
 
     &__projects {
-        background: var(--layout-bg);
+        background: var(--surface);
     }
 
     &__projects-head {
@@ -1027,6 +940,10 @@ a {
 
     &__project-type {
         align-self: flex-start;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
         padding: 4px 10px;
         border-radius: 999px;
         background: var(--accent-soft);
@@ -1147,7 +1064,7 @@ a {
     /* ---------- 05 Blog / Notes ---------- */
 
     &__blog {
-        background: var(--layout-bg);
+        background: var(--surface);
     }
 
     &__blog-item {
@@ -1999,6 +1916,14 @@ a {
                 white-space: nowrap;
                 color: rgba(255, 255, 255, 0.5);
                 transition: all 0.25s ease;
+            }
+
+            .st-editorial__rail-label--full {
+                display: none;
+            }
+
+            .st-editorial__rail-label--short {
+                display: inline;
             }
 
             &:active {

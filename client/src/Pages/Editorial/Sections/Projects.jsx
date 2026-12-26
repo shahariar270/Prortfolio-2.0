@@ -132,7 +132,7 @@ export const Projects = () => {
                             </Link>
                             <div className="st-editorial__project-body">
                                 {project.type && (
-                                    <span className="st-editorial__project-type">{project.type}</span>
+                                    <span className="st-editorial__project-type" title={project.type}>{project.type}</span>
                                 )}
                                 <h3 className="st-editorial__project-title">
                                     <Link to={`/project/${project.slug}`}>{project.label}</Link>

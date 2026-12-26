@@ -1,6 +1,6 @@
-// Static copy for the sections that aren't admin-editable (Services, How I
-// Work, Engineering Principles, Why Work With Me, plus the hero trust
-// indicators and the About "What drives my work" list). Hero/About/Contact
+// Static copy for the parts that aren't admin-editable (Services and How I
+// Work, plus the hero trust indicators and the About "What drives my work"
+// list and closing line). Hero/About/Contact
 // text, experience, skills and projects live in the database instead.
 
 export const GITHUB_URL = 'https://github.com/shahariar270'
@@ -11,6 +11,9 @@ export const trustIndicators = [
     'Engineering Fundamentals',
     'AI-Powered Applications',
 ]
+
+export const closingLine =
+    'My goal is not simply to deliver code, but to build software that serves a real purpose.'
 
 export const aboutDrives = [
     'Solving real-world technical and business problems.',
@@ -95,34 +98,6 @@ export const services = [
     },
 ]
 
-export const businessProblems = [
-    {
-        title: 'Disconnected Business Operations',
-        problem: 'Businesses often depend on multiple disconnected tools and manual processes.',
-        approach: 'Develop integrated applications, centralized dashboards, and automated workflows.',
-    },
-    {
-        title: 'Repetitive Manual Tasks',
-        problem: 'Repeated data entry, document handling, and administrative processes consume valuable time.',
-        approach: 'Build workflow automation and practical AI-assisted solutions.',
-    },
-    {
-        title: 'Limited Software Capabilities',
-        problem: 'Off-the-shelf software does not always match specific business requirements.',
-        approach: 'Develop custom applications around actual operational needs.',
-    },
-    {
-        title: 'Inefficient Existing Applications',
-        problem: 'Existing software may suffer from poor architecture, integration issues, bugs, or maintenance difficulties.',
-        approach: 'Analyze the system, identify technical problems, and implement targeted improvements.',
-    },
-    {
-        title: 'Complex User Experiences',
-        problem: 'Poorly structured interfaces can make business software difficult to use.',
-        approach: 'Combine thoughtful UI/UX decisions with business workflow understanding.',
-    },
-]
-
 export const processSteps = [
     {
         title: 'Understand',
@@ -148,40 +123,4 @@ export const processSteps = [
         title: 'Deploy & Support',
         description: 'Prepare the application for deployment and provide agreed maintenance and improvements.',
     },
-]
-
-export const principles = [
-    {
-        title: 'Strong Fundamentals',
-        description:
-            'Good software starts with understanding programming principles, data structures, architecture, and system behavior.',
-    },
-    {
-        title: 'Maintainability',
-        description: 'Code should be understandable, structured, and practical to maintain.',
-    },
-    {
-        title: 'Security Awareness',
-        description:
-            'Applications should consider authentication, authorization, data protection, and secure integration practices.',
-    },
-    {
-        title: 'User-Centered Thinking',
-        description: 'The best technical solution should also make sense to the people using it.',
-    },
-    {
-        title: 'Practical AI',
-        description:
-            'AI should solve meaningful problems, with attention to validation, reliability, security, and human oversight.',
-    },
-]
-
-export const whyWorkWithMe = [
-    'Business-focused problem-solving.',
-    'Full-stack application development.',
-    'Practical AI and API integration.',
-    'Strong attention to engineering fundamentals.',
-    'Thoughtful UI/UX and usability.',
-    'Clear technical communication.',
-    'Maintainable and structured development practices.',
 ]

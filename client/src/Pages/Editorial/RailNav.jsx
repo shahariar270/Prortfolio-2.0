@@ -26,7 +26,8 @@ export const RailNav = ({ activeSection }) => {
                         className={`st-editorial__rail-item ${activeSection === section.id ? 'is-active' : ''}`}
                     >
                         <RailIcon name={section.icon} />
-                        <span>{section.label}</span>
+                        <span className={section.short ? 'st-editorial__rail-label--full' : undefined}>{section.label}</span>
+                        {section.short && <span className="st-editorial__rail-label--short">{section.short}</span>}
                     </HashLink>
                 ))}
             </div>

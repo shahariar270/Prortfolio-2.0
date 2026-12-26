@@ -10,8 +10,6 @@ import { Hero } from './Sections/Hero'
 import { About } from './Sections/About'
 import { Services } from './Sections/Services'
 import { Experience } from './Sections/Experience'
-import { WhyWorkWithMe } from './Sections/WhyWorkWithMe'
-import { Skills } from './Sections/Skills'
 import { Projects } from './Sections/Projects'
 import { Blog } from './Sections/Blog'
 import { Contact } from './Sections/Contact'
@@ -122,11 +120,9 @@ export const Editorial = ({ section = 'sec-home' }) => {
                 />
                 <About />
                 <Services />
-                <Skills />
                 <Projects />
                 <Experience />
                 <Blog />
-                <WhyWorkWithMe />
                 <Contact />
             </main>
 

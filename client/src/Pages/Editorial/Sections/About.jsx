@@ -3,7 +3,8 @@ import { useDispatch, useSelector } from 'react-redux'
 import { fetchContent } from '../../../store/slices/contentSlice'
 import Skeleton from '@Component/Skeleton'
 import defaultProfileImg from '../../../assets/images/profile.jpg'
-import { aboutDrives } from '../content'
+import { aboutDrives, closingLine } from '../content'
+import { Skills } from './Skills'
 
 export const About = () => {
     const dispatch = useDispatch()
@@ -69,8 +70,10 @@ export const About = () => {
                             </article>
                         )}
                     </div>
+                    <p className="st-editorial__about-closing">{closingLine}</p>
                 </div>
             </div>
+            <Skills />
         </section>
     )
 }

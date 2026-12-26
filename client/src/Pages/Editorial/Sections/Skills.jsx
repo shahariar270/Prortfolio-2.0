@@ -3,6 +3,23 @@ import { useDispatch, useSelector } from 'react-redux'
 import { fetchSkills } from '../../../store/slices/skillsSlice'
 import Skeleton from '@Component/Skeleton'
 
+// Rendered inside the About section (it isn't in the nav).
+// the API sorts skills by group name, which puts "AI & Integration" first;
+// show the known groups in reading order and any new ones after them
+const GROUP_ORDER = [
+    'Frontend Development',
+    'Backend Development',
+    'WordPress Development',
+    'Database & API',
+    'AI & Integration',
+    'Development Tools',
+]
+
+const groupRank = (group) => {
+    const index = GROUP_ORDER.indexOf(group)
+    return index === -1 ? GROUP_ORDER.length : index
+}
+
 const groupSkills = (skills) => {
     const order = []
     const grouped = {}
@@ -13,7 +30,9 @@ const groupSkills = (skills) => {
         }
         grouped[skill.group].push(skill)
     })
-    return order.map((group) => ({ group, items: grouped[group] }))
+    return order
+        .sort((a, b) => groupRank(a) - groupRank(b))
+        .map((group) => ({ group, items: grouped[group] }))
 }
 
 export const Skills = () => {
@@ -30,9 +49,9 @@ export const Skills = () => {
 
     if (!loaded && status !== 'failed') {
         return (
-            <section id="sec-skill" className="st-editorial__section st-editorial__skills">
+            <div id="sec-skill" className="st-editorial__subsection st-editorial__skills">
                 <p className="st-editorial__eyebrow">Technical Expertise</p>
-                <h2 className="st-editorial__heading">Technologies I Work With</h2>
+                <h3 className="st-editorial__subheading">Technologies I Work With</h3>
                 <div className="st-editorial__skills-list">
                     {[1, 2, 3].map((row) => (
                         <div className="st-editorial__skills-row st-editorial__skeleton-group" key={row}>
@@ -45,14 +64,14 @@ export const Skills = () => {
                         </div>
                     ))}
                 </div>
-            </section>
+            </div>
         )
     }
 
     return (
-        <section id="sec-skill" className="st-editorial__section st-editorial__skills">
+        <div id="sec-skill" className="st-editorial__subsection st-editorial__skills">
             <p className="st-editorial__eyebrow">Technical Expertise</p>
-            <h2 className="st-editorial__heading">Technologies I Work With</h2>
+            <h3 className="st-editorial__subheading">Technologies I Work With</h3>
 
             {status === 'failed' && <p className="st-editorial__skills-status">Couldn't load skills — try again shortly.</p>}
             {status !== 'failed' && categories.length === 0 && (
@@ -79,6 +98,6 @@ export const Skills = () => {
                     </div>
                 ))}
             </div>
-        </section>
+        </div>
     )
 }

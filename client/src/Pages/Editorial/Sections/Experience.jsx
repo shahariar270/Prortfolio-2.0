@@ -1,9 +1,6 @@
 import React, { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { fetchContent } from '../../../store/slices/contentSlice'
-import { principles, processSteps } from '../content'
-
-const pad = (n) => String(n).padStart(2, '0')
 
 export const Experience = () => {
     const dispatch = useDispatch()
@@ -15,7 +12,7 @@ export const Experience = () => {
 
     return (
         <section id="sec-experience" className="st-editorial__section st-editorial__experience">
-            <p className="st-editorial__eyebrow">Experience</p>
+            <p className="st-editorial__eyebrow">Career</p>
             <h2 className="st-editorial__heading">Professional Experience</h2>
 
             <div className="st-editorial__about-list">
@@ -47,33 +44,6 @@ export const Experience = () => {
                         </div>
                     </article>
                 ))}
-            </div>
-
-            <div className="st-editorial__subsection">
-                <p className="st-editorial__eyebrow">How I Work</p>
-                <h3 className="st-editorial__subheading">A Practical Approach to Software Development.</h3>
-                <ol className="st-editorial__process">
-                    {processSteps.map((step, index) => (
-                        <li key={step.title}>
-                            <span className="st-editorial__service-num">{pad(index + 1)}</span>
-                            <h4>{step.title}</h4>
-                            <p>{step.description}</p>
-                        </li>
-                    ))}
-                </ol>
-            </div>
-
-            <div className="st-editorial__subsection">
-                <p className="st-editorial__eyebrow">Engineering Principles</p>
-                <h3 className="st-editorial__subheading">What I Value in Software Engineering</h3>
-                <div className="st-editorial__principles">
-                    {principles.map((item) => (
-                        <article key={item.title}>
-                            <h4>{item.title}</h4>
-                            <p>{item.description}</p>
-                        </article>
-                    ))}
-                </div>
             </div>
         </section>
     )

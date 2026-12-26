@@ -3,7 +3,8 @@ export const sections = [
     { label: 'About', id: 'sec-about', icon: 'about' },
     { label: 'Services', id: 'sec-services', icon: 'services' },
     { label: 'Projects', id: 'sec-project', icon: 'skills' },
-    { label: 'Experience', id: 'sec-experience', icon: 'work' },
+    // `short` replaces the label on the mobile bottom bar, where 7 items leave ~48px each
+    { label: 'Experience', short: 'Career', id: 'sec-experience', icon: 'work' },
     { label: 'Insights', id: 'sec-blog', icon: 'notes' },
     { label: 'Contact', id: 'sec-contact', icon: 'contact' },
 ]
