@@ -39,7 +39,8 @@ export const Contact = () => {
 
     return (
         <section id="sec-contact" className="st-editorial__section st-editorial__contact">
-            <h2 className="st-editorial__heading">Let's talk</h2>
+            <p className="st-editorial__eyebrow">Contact</p>
+            <h2 className="st-editorial__heading">Let's Build Something Meaningful.</h2>
             <div className="st-editorial__contact-grid">
                 <div className="st-editorial__contact-info">
                     {contact?.intro && <p>{contact.intro}</p>}
@@ -53,6 +54,11 @@ export const Contact = () => {
                             </span>
                         )}
                     </div>
+                    {contact?.email && (
+                        <a className="st-editorial__btn st-editorial__btn--ghost st-editorial__contact-mail" href={`mailto:${contact.email}`}>
+                            Send Me an Email
+                        </a>
+                    )}
                     <div className="st-editorial__contact-social">
                         {social.map((item) => (
                             <a
@@ -69,10 +75,16 @@ export const Contact = () => {
                 </div>
                 <Formik initialValues={{ name: '', email: '', content: '' }} onSubmit={handleSubmit}>
                     <Form className="st-editorial__contact-form">
-                        <Field as="input" name="name" placeholder="Your name" required />
-                        <Field as="input" type="email" name="email" placeholder="Your email" required />
-                        <Field as="textarea" name="content" placeholder="Tell me about your project…" required />
-                        <button type="submit">Send Message</button>
+                        <Field as="input" name="name" placeholder="Your Name" aria-label="Your Name" required />
+                        <Field as="input" type="email" name="email" placeholder="Work Email" aria-label="Work Email" required />
+                        <Field
+                            as="textarea"
+                            name="content"
+                            placeholder="Tell me about the problem, product idea, or application you want to improve…"
+                            aria-label="Project details"
+                            required
+                        />
+                        <button type="submit">Discuss Your Project</button>
                     </Form>
                 </Formik>
             </div>

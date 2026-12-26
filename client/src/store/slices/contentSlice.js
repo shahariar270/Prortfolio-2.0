@@ -84,55 +84,29 @@ export const updateContent = createAsyncThunk(
 )
 
 const DEFAULT_HERO = {
-    status: 'Available for work · Jhenaidah, Bangladesh',
-    headline: 'I build web applications with a focus on Engineering Fundamentals.',
-    highlight: 'Engineering Fundamentals.',
-    bio: 'WordPress developer transitioning into full stack software development. I build modern web applications using React, Node.js, Express, and MongoDB. My focus is on creating fast, scalable, and user-friendly web applications using clean architecture and software engineering principles.',
-    roles: ['Full-Stack Engineer', 'MERN Stack Engineer', 'AI-Driven Developer', 'WordPress Expert'],
-    stats: [
-        { value: '10+', label: 'Core skills' },
-        { value: '4', label: 'Shipped projects' },
-        { value: '4', label: 'AI copilots' },
-        { value: '24h', label: 'Response' },
-    ],
+    status: 'Full-Stack Software Developer · Business Software · AI Integration',
+    headline: 'I Build Business Software That Solves Real Problems.',
+    highlight: 'Real Problems.',
+    bio: 'I help businesses turn complex workflows and technical challenges into reliable web applications, custom software systems, and practical AI-powered solutions.\n\nFrom backend architecture to user experience, I focus on building software that works reliably, scales thoughtfully, and solves meaningful problems.',
+    roles: ['Business Applications · Custom Software · AI Integration'],
+    stats: [],
 }
 
 const DEFAULT_ABOUT = {
-    bio: "I'm a software developer whose professional journey began in 2018 with digital work, office productivity tools, content writing, and marketing. Around 2021–2022, I transitioned into software development and began expanding my skills across different programming languages, frameworks, and platforms. I worked as a web application developer specializing in WordPress customization and plugin development, and modern JavaScript-based technologies. I work with technologies including PHP, Laravel, C#, JavaScript, TypeScript, React, Next.js, and Node.js, depending on the project and its requirements. I'm interested in building practical web solutions, extending existing platforms through custom development, and creating digital products that solve real problems. I also continue to explore platforms like Shopify and AI-assisted development tools to expand my engineering skill set. My approach is grounded in understanding requirements, choosing appropriate technologies, writing maintainable code, and strengthening my engineering fundamentals behind the applications I build.",
+    bio: "I'm Shahariar, a Software Developer focused on building practical web applications, business systems, and AI-powered solutions.\n\nI work with technologies such as React, Next.js, Express.js, PHP, and WordPress, with additional experience in backend engineering, APIs, databases, and application architecture.\n\nMy approach combines engineering fundamentals with business-oriented thinking. I aim to understand not only how a system should work, but also why it needs to exist and how it can create practical value.",
     experience: [
         {
             title: 'React Developer',
             company: 'Kodezen',
-            period: 'Dec 2024 — Present',
+            period: 'December 2024 – Present',
+            summary: 'Working on WordPress-based products and applications, contributing to frontend development, integrations, and ongoing product improvements.',
             points: [
-                'Led development on a CRM plugin, coordinating implementation decisions and keeping the team focused on practical, maintainable delivery.',
-                'Architected React-driven interfaces and optimized frontend workflows for cleaner state and better long-term scalability.',
-                'Managed task breakdowns, reviewed code quality, and supported developers through technical blockers.',
+                'Developing React-based interfaces and application features.',
+                'Contributing to GemCRM plugin development.',
+                'Working with WordPress and PHP integrations.',
+                'Integrating APIs and handling frontend application data.',
             ],
-        },
-        {
-            title: 'MERN Expense Tracker',
-            company: 'Full-Stack Project',
-            period: 'Project',
-            points: [
-                'Built a MERN application for tracking expenses with structured data handling, reusable UI components, and practical dashboard flows.',
-            ],
-        },
-        {
-            title: 'E-commerce system',
-            company: 'Full-Stack Project',
-            period: 'Project',
-            points: [
-                'Developed a full-featured MERN e-commerce platform with secure JWT auth, cart, order processing, and an admin dashboard.',
-            ],
-        },
-        {
-            title: 'YouTube Video Downloader',
-            company: 'Utility Project',
-            period: 'Project',
-            points: [
-                'Developed a focused download utility with attention to usability, real-time API handling, and efficient frontend feedback states.',
-            ],
+            technologies: ['React', 'JavaScript', 'WordPress', 'PHP', 'Redux', 'Chakra UI', 'Formik', 'REST APIs'],
         },
     ],
     education: [
@@ -141,7 +115,7 @@ const DEFAULT_ABOUT = {
 }
 
 const DEFAULT_CONTACT = {
-    intro: "Have a product to ship — or a codebase that needs AI-era velocity? Send a message; I reply within 24 hours.",
+    intro: "Have a business challenge, a product idea, or an existing application that needs improvement?\n\nLet's discuss the problem and explore a practical technical solution.",
     email: 'dev.shahariar.official@gmail.com',
     phone: '+880 1410-270766',
     location: 'Jhenaidah, Bangladesh',

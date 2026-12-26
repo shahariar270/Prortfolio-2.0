@@ -8,6 +8,9 @@ import { sections, sectionSeo } from './helper'
 import { RailNav } from './RailNav'
 import { Hero } from './Sections/Hero'
 import { About } from './Sections/About'
+import { Services } from './Sections/Services'
+import { Experience } from './Sections/Experience'
+import { WhyWorkWithMe } from './Sections/WhyWorkWithMe'
 import { Skills } from './Sections/Skills'
 import { Projects } from './Sections/Projects'
 import { Blog } from './Sections/Blog'
@@ -115,12 +118,15 @@ export const Editorial = ({ section = 'sec-home' }) => {
             <main className="st-editorial__main">
                 <Hero
                     onSeeWork={() => scrollToSection('sec-project')}
-                    onOpenQuickModal={() => setIsQuickModalOpen(true)}
+                    onDiscuss={() => scrollToSection('sec-contact')}
                 />
                 <About />
+                <Services />
                 <Skills />
                 <Projects />
+                <Experience />
                 <Blog />
+                <WhyWorkWithMe />
                 <Contact />
             </main>
 

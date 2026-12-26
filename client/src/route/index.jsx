@@ -22,6 +22,10 @@ export const router = createBrowserRouter([
         element: <Editorial section="sec-about" />
     },
     {
+        path: '/services',
+        element: <Editorial section="sec-services" />
+    },
+    {
         path: '/skill',
         element: <Editorial section="sec-skill" />
     },
@@ -32,6 +36,10 @@ export const router = createBrowserRouter([
     {
         path: '/project/:slug',
         element: <ProjectDetails />
+    },
+    {
+        path: '/experience',
+        element: <Editorial section="sec-experience" />
     },
     {
         path: '/blog',

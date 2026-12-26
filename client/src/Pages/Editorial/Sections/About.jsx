@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { fetchContent } from '../../../store/slices/contentSlice'
 import Skeleton from '@Component/Skeleton'
 import defaultProfileImg from '../../../assets/images/profile.jpg'
+import { aboutDrives } from '../content'
 
 export const About = () => {
     const dispatch = useDispatch()
@@ -14,13 +15,13 @@ export const About = () => {
         dispatch(fetchContent())
     }, [dispatch])
 
-    const experience = about?.experience || []
     const education = about?.education || []
 
     if (!loaded && status !== 'failed') {
         return (
             <section id="sec-about" className="st-editorial__section st-editorial__about">
-                <h2 className="st-editorial__heading">About</h2>
+                <p className="st-editorial__eyebrow">About</p>
+                <h2 className="st-editorial__heading">Engineering Software With Purpose.</h2>
                 <div className="st-editorial__about-grid">
                     <Skeleton className="st-editorial__about-photo" width="100%" height="320px" />
                     <div className="st-editorial__about-body st-editorial__skeleton-group">
@@ -37,7 +38,8 @@ export const About = () => {
 
     return (
         <section id="sec-about" className="st-editorial__section st-editorial__about">
-            <h2 className="st-editorial__heading">About</h2>
+            <p className="st-editorial__eyebrow">About</p>
+            <h2 className="st-editorial__heading">Engineering Software With Purpose.</h2>
             {status === 'failed' && !about && (
                 <p className="st-editorial__about-status">Couldn't load — please refresh.</p>
             )}
@@ -46,21 +48,14 @@ export const About = () => {
                 <div className="st-editorial__about-body">
                     {about?.bio && <p className="st-editorial__about-lede">{about.bio}</p>}
                     <div className="st-editorial__about-list">
-                        {experience.map((exp) => (
-                            <article className="st-editorial__about-row" key={exp.title}>
-                                <span className="st-editorial__about-period">{exp.period}</span>
-                                <div>
-                                    <h3>
-                                        {exp.title} <span>— {exp.company}</span>
-                                    </h3>
-                                    <ul>
-                                        {(exp.points || []).map((point) => (
-                                            <li key={point}>{point}</li>
-                                        ))}
-                                    </ul>
-                                </div>
-                            </article>
-                        ))}
+                        <article className="st-editorial__about-row">
+                            <span className="st-editorial__about-period">What drives my work</span>
+                            <ul>
+                                {aboutDrives.map((item) => (
+                                    <li key={item}>{item}</li>
+                                ))}
+                            </ul>
+                        </article>
                         {education.length > 0 && (
                             <article className="st-editorial__about-row">
                                 <span className="st-editorial__about-period">Education</span>

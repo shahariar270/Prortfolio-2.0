@@ -224,6 +224,35 @@ a {
         border-top: 1px solid var(--border-color);
     }
 
+    &__eyebrow {
+        margin: 0 0 12px 0;
+        color: var(--color-primary);
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+    }
+
+    &__intro {
+        max-width: 720px;
+        margin: calc(clamp(28px, 4vw, 48px) * -0.5) 0 clamp(28px, 4vw, 48px) 0;
+        color: var(--text-secondary);
+        font-size: clamp(15px, 1.2vw, 17px);
+        line-height: 1.7;
+    }
+
+    &__subsection {
+        margin-top: clamp(56px, 7vw, 96px);
+    }
+
+    &__subheading {
+        @include display-font;
+        font-size: clamp(22px, 2.6vw, 32px);
+        letter-spacing: -0.02em;
+        margin: 0 0 clamp(24px, 3vw, 36px) 0;
+        color: var(--text-primary);
+    }
+
     &__heading {
         @include display-font;
         font-size: clamp(28px, 4vw, 48px);
@@ -402,6 +431,35 @@ a {
         flex-wrap: wrap;
     }
 
+    &__hero-trust {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 12px;
+        margin: clamp(40px, 6vw, 72px) 0 0 0;
+        padding: 28px 0 0 0;
+        border-top: 1px solid var(--border-color);
+        list-style: none;
+
+        li {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--border-color);
+            background: var(--surface);
+            color: var(--text-primary);
+            font-size: 13px;
+            font-weight: 700;
+
+            &::before {
+                content: '✓';
+                color: var(--color-primary);
+                font-weight: 800;
+            }
+        }
+    }
+
     &__hero-stats {
         display: flex;
         gap: clamp(24px, 5vw, 64px);
@@ -525,10 +583,231 @@ a {
         }
     }
 
+    /* ---------- Services ---------- */
+
+    &__services {
+        background: var(--layout-bg);
+    }
+
+    &__service-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+        gap: 18px;
+    }
+
+    &__service-card {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 26px;
+        border-radius: 14px;
+        border: 1px solid var(--border-color);
+        background: var(--surface);
+        box-shadow: var(--shadow-card);
+        transition: border-color 0.25s ease, transform 0.25s ease;
+
+        &:hover {
+            border-color: var(--color-primary);
+            transform: translateY(-2px);
+        }
+
+        h3 {
+            @include display-font;
+            margin: 0;
+            color: var(--text-primary);
+            font-size: 19px;
+            letter-spacing: -0.01em;
+        }
+
+        p {
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        ul {
+            display: grid;
+            gap: 6px;
+            margin: 6px 0 0 0;
+            padding: 14px 0 0 0;
+            border-top: 1px solid var(--border-color);
+            list-style: none;
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.5;
+
+            li::before {
+                content: '→ ';
+                color: var(--color-primary);
+            }
+        }
+    }
+
+    &__service-num {
+        @include display-font;
+        color: var(--color-primary);
+        font-size: 14px;
+        letter-spacing: 0.06em;
+    }
+
+    &__problem-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+        gap: 18px;
+    }
+
+    &__problem {
+        padding: 22px 0 0 0;
+        border-top: 2px solid var(--color-primary);
+
+        h4 {
+            @include display-font;
+            margin: 0 0 8px 0;
+            color: var(--text-primary);
+            font-size: 17px;
+        }
+
+        p {
+            margin: 0 0 10px 0;
+            color: var(--text-secondary);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+    }
+
+    &__problem-approach strong {
+        color: var(--text-primary);
+    }
+
+    /* ---------- Experience ---------- */
+
+    &__experience {
+        background: var(--surface);
+    }
+
+    &__experience-summary {
+        margin: 0 0 14px 0;
+        color: var(--text-secondary);
+        font-size: 15px;
+        line-height: 1.65;
+    }
+
+    &__experience-label {
+        margin: 0 0 8px 0;
+        color: var(--text-primary);
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+
+    &__experience-tech {
+        margin-top: 16px;
+    }
+
+    &__process {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+        gap: 18px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        li {
+            padding: 22px;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+            background: var(--surface-muted);
+        }
+
+        h4 {
+            @include display-font;
+            margin: 6px 0 6px 0;
+            color: var(--text-primary);
+            font-size: 18px;
+        }
+
+        p {
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: 14.5px;
+            line-height: 1.6;
+        }
+    }
+
+    &__principles {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+        gap: 22px 28px;
+
+        article {
+            padding-left: 16px;
+            border-left: 2px solid var(--color-primary);
+        }
+
+        h4 {
+            @include display-font;
+            margin: 0 0 6px 0;
+            color: var(--text-primary);
+            font-size: 17px;
+        }
+
+        p {
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+    }
+
+    /* ---------- Why work with me ---------- */
+
+    &__why {
+        background: var(--surface);
+    }
+
+    &__why-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+        gap: 12px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        li {
+            display: flex;
+            gap: 10px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background: var(--surface-muted);
+            color: var(--text-primary);
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.5;
+
+            &::before {
+                content: '✓';
+                color: var(--color-primary);
+                font-weight: 800;
+            }
+        }
+    }
+
+    &__why-closing {
+        @include display-font;
+        max-width: 720px;
+        margin: clamp(28px, 4vw, 44px) 0 0 0;
+        color: var(--text-primary);
+        font-size: clamp(18px, 2vw, 22px);
+        line-height: 1.5;
+    }
+
     /* ---------- 03 Skills ---------- */
 
     &__skills {
-        background: var(--layout-bg);
+        background: var(--surface);
     }
 
     &__skills-list {
@@ -599,7 +878,7 @@ a {
     /* ---------- 04 Projects ---------- */
 
     &__projects {
-        background: var(--surface);
+        background: var(--layout-bg);
     }
 
     &__projects-head {
@@ -1183,6 +1462,14 @@ a {
         .st-editorial__heading {
             color: #ffffff;
         }
+
+        .st-editorial__eyebrow {
+            color: #a5b4fc;
+        }
+    }
+
+    &__contact-mail {
+        justify-self: start;
     }
 
     &__contact-grid {

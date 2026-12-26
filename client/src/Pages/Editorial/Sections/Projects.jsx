@@ -73,7 +73,10 @@ export const Projects = () => {
         return (
             <section id="sec-project" className="st-editorial__section st-editorial__projects">
                 <div className="st-editorial__projects-head">
-                    <h2 className="st-editorial__heading">Projects</h2>
+                    <div>
+                        <p className="st-editorial__eyebrow">Projects</p>
+                        <h2 className="st-editorial__heading">Selected Work &amp; Engineering Projects</h2>
+                    </div>
                 </div>
                 <div className="st-editorial__projects-list st-editorial__skeleton-row">
                     {[1, 2, 3, 4].map((card) => (
@@ -87,7 +90,10 @@ export const Projects = () => {
     return (
         <section id="sec-project" className="st-editorial__section st-editorial__projects">
             <div className="st-editorial__projects-head">
-                <h2 className="st-editorial__heading">Projects</h2>
+                <div>
+                    <p className="st-editorial__eyebrow">Projects</p>
+                    <h2 className="st-editorial__heading">Selected Work &amp; Engineering Projects</h2>
+                </div>
                 <div className="st-editorial__projects-tabs">
                     {dynamicTabs.map((item) => (
                         <button

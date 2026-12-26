@@ -21,6 +21,13 @@ const paths = {
             <rect x="13" y="13" width="7" height="7" rx="1.4" />
         </>
     ),
+    services: (
+        <>
+            <path d="M12 3.5 20.5 8 12 12.5 3.5 8 12 3.5Z" />
+            <path d="m3.5 12 8.5 4.5 8.5-4.5" />
+            <path d="m3.5 16 8.5 4.5 8.5-4.5" />
+        </>
+    ),
     work: (
         <>
             <rect x="3.5" y="7.5" width="17" height="12" rx="1.6" />

@@ -1,9 +1,10 @@
 export const sections = [
     { label: 'Home', id: 'sec-home', icon: 'home' },
     { label: 'About', id: 'sec-about', icon: 'about' },
-    { label: 'Skills', id: 'sec-skill', icon: 'skills' },
-    { label: 'Projects', id: 'sec-project', icon: 'work' },
-    { label: 'Blog', id: 'sec-blog', icon: 'notes' },
+    { label: 'Services', id: 'sec-services', icon: 'services' },
+    { label: 'Projects', id: 'sec-project', icon: 'skills' },
+    { label: 'Experience', id: 'sec-experience', icon: 'work' },
+    { label: 'Insights', id: 'sec-blog', icon: 'notes' },
     { label: 'Contact', id: 'sec-contact', icon: 'contact' },
 ]
 
@@ -17,31 +18,41 @@ export const sectionSeo = {
     'sec-home': {
         title: null,
         description:
-            'Official portfolio of Shahariar (shahariar270) — Full-stack React & MERN developer building scalable web applications.',
+            'Shahariar (shahariar270) — Full-Stack Software Developer building business applications, custom software, and practical AI-powered solutions.',
     },
     'sec-about': {
         title: 'About',
         description:
-            'Shahariar (shahariar270). Full-stack developer specializing in MERN stack, high-performance architecture, and modern web solutions.',
+            'About Shahariar — a software developer building practical web applications, business systems, and AI-powered solutions with React, Next.js, Express.js, PHP, and WordPress.',
+    },
+    'sec-services': {
+        title: 'Services',
+        description:
+            'Custom web application development, AI integration and automation, full-stack development, WordPress and PHP development, API integration, and existing application improvement.',
     },
     'sec-skill': {
-        title: 'Skills',
+        title: 'Technical Expertise',
         description:
-            'Skills and AI stack — React, MERN, WordPress, and AI copilots like Claude, Cursor, and Codex.',
+            'Technologies Shahariar works with — React, Next.js, TypeScript, Node.js, Express.js, PHP, Laravel, ASP.NET Core, WordPress, MongoDB, MySQL, and LLM API integration.',
     },
     'sec-project': {
         title: 'Projects',
         description:
-            'Shipped projects by Shahariar — including Hisabox, component libraries, and MERN applications.',
+            'Selected work and engineering projects by Shahariar — Hisabox, E-Commerce System, VireoKit, GemCRM, and Shikkhaloy.',
+    },
+    'sec-experience': {
+        title: 'Experience',
+        description:
+            'Professional experience of Shahariar — React Developer at Kodezen, working on WordPress-based products, GemCRM, and integrations.',
     },
     'sec-blog': {
-        title: 'Blog',
+        title: 'Insights',
         description:
-            'Notes on React, MERN development, and building in the AI era.',
+            'Technical insights on software engineering, AI and automation, backend architecture, and frontend development.',
     },
     'sec-contact': {
         title: 'Contact',
         description:
-            'Get in touch for freelance, remote, or collaboration opportunities. Based in Jhenaidah, Bangladesh.',
+            'Have a business challenge, a product idea, or an existing application that needs improvement? Discuss your project with Shahariar.',
     },
 }

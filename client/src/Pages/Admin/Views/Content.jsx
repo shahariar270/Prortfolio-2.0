@@ -47,7 +47,9 @@ const ContentForm = ({ content, onError, onNotify }) => {
                 title: e.title || '',
                 company: e.company || '',
                 period: e.period || '',
+                summary: e.summary || '',
                 pointsText: (e.points || []).join('\n'),
+                technologiesText: (e.technologies || []).join(', '),
             })),
             education: (content?.about?.education || []).map((e) => ({ degree: e.degree || '', status: e.status || '' })),
         },
@@ -123,9 +125,14 @@ const ContentForm = ({ content, onError, onNotify }) => {
                 title: exp.title,
                 company: exp.company,
                 period: exp.period,
+                summary: exp.summary,
                 points: exp.pointsText
                     .split('\n')
                     .map((p) => p.trim())
+                    .filter(Boolean),
+                technologies: exp.technologiesText
+                    .split(',')
+                    .map((t) => t.trim())
                     .filter(Boolean),
             })),
             education: draft.about.education,
@@ -338,17 +345,27 @@ const ContentForm = ({ content, onError, onNotify }) => {
                                         placeholder="Dec 2024 — Present"
                                     />
                                     <textarea
+                                        value={exp.summary}
+                                        onChange={(e) => patchListItem('about', 'experience', index, { summary: e.target.value })}
+                                        placeholder="Short summary of the role"
+                                    ></textarea>
+                                    <textarea
                                         value={exp.pointsText}
                                         onChange={(e) => patchListItem('about', 'experience', index, { pointsText: e.target.value })}
-                                        placeholder="One point per line"
+                                        placeholder="Key contributions — one per line"
                                     ></textarea>
+                                    <input
+                                        value={exp.technologiesText}
+                                        onChange={(e) => patchListItem('about', 'experience', index, { technologiesText: e.target.value })}
+                                        placeholder="Technologies, comma separated"
+                                    />
                                 </div>
                             ))}
                         </div>
                         <button
                             type="button"
                             className="st-admin__btn-ghost"
-                            onClick={() => addListItem('about', 'experience', { title: '', company: '', period: '', pointsText: '' })}
+                            onClick={() => addListItem('about', 'experience', { title: '', company: '', period: '', summary: '', pointsText: '', technologiesText: '' })}
                         >
                             ＋ Add experience
                         </button>

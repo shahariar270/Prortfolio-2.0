@@ -31,7 +31,8 @@ export const Skills = () => {
     if (!loaded && status !== 'failed') {
         return (
             <section id="sec-skill" className="st-editorial__section st-editorial__skills">
-                <h2 className="st-editorial__heading">Skills &amp; AI stack</h2>
+                <p className="st-editorial__eyebrow">Technical Expertise</p>
+                <h2 className="st-editorial__heading">Technologies I Work With</h2>
                 <div className="st-editorial__skills-list">
                     {[1, 2, 3].map((row) => (
                         <div className="st-editorial__skills-row st-editorial__skeleton-group" key={row}>
@@ -50,7 +51,8 @@ export const Skills = () => {
 
     return (
         <section id="sec-skill" className="st-editorial__section st-editorial__skills">
-            <h2 className="st-editorial__heading">Skills &amp; AI stack</h2>
+            <p className="st-editorial__eyebrow">Technical Expertise</p>
+            <h2 className="st-editorial__heading">Technologies I Work With</h2>
 
             {status === 'failed' && <p className="st-editorial__skills-status">Couldn't load skills — try again shortly.</p>}
             {status !== 'failed' && categories.length === 0 && (
@@ -68,9 +70,8 @@ export const Skills = () => {
                                 <span
                                     key={skill._id}
                                     className="st-editorial__skill-chip"
-                                    title={`${skill.name} — ${skill.level}%`}
                                 >
-                                    <img src={skill.logo} alt="" loading="lazy" />
+                                    {skill.logo && <img src={skill.logo} alt="" loading="lazy" />}
                                     {skill.name}
                                 </span>
                             ))}

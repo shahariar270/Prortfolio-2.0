@@ -95,7 +95,7 @@ export const BlogDetails = () => {
                 <ThemeToggle isDark={isDark} onToggle={toggleTheme} />
                 <RailNav />
                 <main className="st-editorial-read__main">
-                    <Link className="st-editorial-read__back" to="/blog">← Back to Blog</Link>
+                    <Link className="st-editorial-read__back" to="/blog">← Back to Insights</Link>
                     <h1 className="st-editorial-read__title">This post isn't available</h1>
                 </main>
             </div>
@@ -130,7 +130,7 @@ export const BlogDetails = () => {
                 <div className="st-editorial-read__layout">
                     {sidebar}
                     <article className="st-editorial-read__content">
-                        <Link className="st-editorial-read__back" to="/blog">← Back to Blog</Link>
+                        <Link className="st-editorial-read__back" to="/blog">← Back to Insights</Link>
 
                         <div className="st-editorial-read__hero">
                             {post.image ? (

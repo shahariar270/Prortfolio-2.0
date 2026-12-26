@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { fetchContent } from '../../../store/slices/contentSlice'
 import Skeleton from '@Component/Skeleton'
 import defaultHeroImg from '../../../assets/images/home.jpg'
+import { GITHUB_URL, trustIndicators } from '../content'
 
 // cycles through `roles` one at a time, admin-editable via the Content form
 const RotatingRoles = ({ roles }) => {
@@ -45,19 +46,18 @@ const renderHeadline = (headline, highlight) => {
     )
 }
 
-export const Hero = ({ onSeeWork, onOpenQuickModal }) => {
+export const Hero = ({ onSeeWork, onDiscuss }) => {
     const dispatch = useDispatch()
     const hero = useSelector((state) => state.content.hero)
-    const content = useSelector((state) => state.content.data)
+    const social = useSelector((state) => state.content.contact?.social)
     const loaded = useSelector((state) => state.content.heroLoaded || state.content.loaded)
     const status = useSelector((state) => state.content.heroStatus)
-    const resumeUrl = hero?.resumeUrl || content?.resumeUrl || '/resume.pdf'
+    const githubUrl = social?.find((item) => /github/i.test(item.label))?.href || GITHUB_URL
 
     useEffect(() => {
         dispatch(fetchContent())
     }, [dispatch])
 
-    const stats = hero?.stats || []
     const roles = hero?.roles || []
 
     if (!loaded && status !== 'failed') {
@@ -92,25 +92,20 @@ export const Hero = ({ onSeeWork, onOpenQuickModal }) => {
                     <div className="st-editorial__hero-row">
                         {hero?.bio && <p>{hero.bio}</p>}
                         <div className="st-editorial__hero-actions">
-                            <button type="button" className="st-editorial__btn st-editorial__btn--primary" onClick={onSeeWork}>
-                                See the work ↓
+                            <button type="button" className="st-editorial__btn st-editorial__btn--primary" onClick={onDiscuss}>
+                                Discuss Your Project
+                            </button>
+                            <button type="button" className="st-editorial__btn st-editorial__btn--ghost" onClick={onSeeWork}>
+                                Explore My Work ↓
                             </button>
                             <a
-                                href={resumeUrl}
-                                {...(/^https?:\/\//i.test(resumeUrl)
-                                    ? { target: '_blank', rel: 'noopener noreferrer' }
-                                    : { download: 'Shahariar-Resume.pdf' })}
-                                className="st-editorial__btn st-editorial__btn--ghost"
-                            >
-                                ↓ Resume
-                            </a>
-                            <button
-                                type="button"
+                                href={githubUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
                                 className="st-editorial__btn st-editorial__btn--accent"
-                                onClick={onOpenQuickModal}
                             >
-                                ⚡ Quick Info
-                            </button>
+                                View GitHub ↗
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -118,16 +113,11 @@ export const Hero = ({ onSeeWork, onOpenQuickModal }) => {
                     <img src={hero?.image || defaultHeroImg} alt="Shahariar" loading="eager" />
                 </div>
             </div>
-            {stats.length > 0 && (
-                <div className="st-editorial__hero-stats">
-                    {stats.map((stat) => (
-                        <div key={stat.label}>
-                            <strong>{stat.value}</strong>
-                            <span>{stat.label}</span>
-                        </div>
-                    ))}
-                </div>
-            )}
+            <ul className="st-editorial__hero-trust" aria-label="Focus areas">
+                {trustIndicators.map((item) => (
+                    <li key={item}>{item}</li>
+                ))}
+            </ul>
         </section>
     )
 }
