@@ -765,7 +765,9 @@ a {
         cursor: default;
         transition: transform 0.2s ease, border-color 0.2s ease;
 
-        img {
+        img,
+        .st-editorial__skill-icon {
+            flex-shrink: 0;
             width: 28px;
             height: 28px;
             object-fit: contain;
@@ -773,6 +775,12 @@ a {
             border-radius: 8px;
             background: #ffffff;
             border: 1px solid var(--border-color);
+        }
+
+        .st-editorial__skill-icon {
+            padding: 5px;
+            background: var(--accent-soft);
+            color: var(--color-primary);
         }
 
         &:hover {
@@ -1840,7 +1848,8 @@ a {
             padding: 0 12px 0 8px;
             font-size: 13px;
 
-            img {
+            img,
+            .st-editorial__skill-icon {
                 width: 24px;
                 height: 24px;
                 padding: 3px;

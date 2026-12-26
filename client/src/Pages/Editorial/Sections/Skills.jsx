@@ -20,6 +20,33 @@ const groupRank = (group) => {
     return index === -1 ? GROUP_ORDER.length : index
 }
 
+// Concept skills (e.g. "LLM API Integration") have no brand logo, so they get
+// a generic line icon picked by group instead of an empty slot.
+const fallbackIcons = {
+    ai: (
+        <>
+            <path d="M12 3.5 13.6 8.4 18.5 10 13.6 11.6 12 16.5 10.4 11.6 5.5 10 10.4 8.4Z" />
+            <path d="M18 15.5 18.7 17.3 20.5 18 18.7 18.7 18 20.5 17.3 18.7 15.5 18 17.3 17.3Z" />
+        </>
+    ),
+    plug: (
+        <>
+            <path d="M9 3.5v4M15 3.5v4" />
+            <path d="M6.5 7.5h11V11a5.5 5.5 0 0 1-11 0Z" />
+            <path d="M12 16.5v4" />
+        </>
+    ),
+    tool: <path d="M14.5 4.5a4 4 0 0 0-4.9 5.2L4 15.3 6.7 18l5.6-5.6a4 4 0 0 0 5.2-4.9l-2.4 2.4-2.3-.7-.7-2.3Z" />,
+    code: <path d="m8.5 7.5-4.5 4.5 4.5 4.5M15.5 7.5l4.5 4.5-4.5 4.5" />,
+}
+
+const fallbackIconFor = (group = '') => {
+    if (/\bAI\b/i.test(group)) return fallbackIcons.ai
+    if (/wordpress/i.test(group)) return fallbackIcons.plug
+    if (/tool/i.test(group)) return fallbackIcons.tool
+    return fallbackIcons.code
+}
+
 const groupSkills = (skills) => {
     const order = []
     const grouped = {}
@@ -90,7 +117,22 @@ export const Skills = () => {
                                     key={skill._id}
                                     className="st-editorial__skill-chip"
                                 >
-                                    {skill.logo && <img src={skill.logo} alt="" loading="lazy" />}
+                                    {skill.logo ? (
+                                        <img src={skill.logo} alt="" loading="lazy" />
+                                    ) : (
+                                        <svg
+                                            className="st-editorial__skill-icon"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            strokeWidth="1.8"
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            aria-hidden="true"
+                                        >
+                                            {fallbackIconFor(skill.group)}
+                                        </svg>
+                                    )}
                                     {skill.name}
                                 </span>
                             ))}
