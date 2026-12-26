@@ -17,7 +17,7 @@ const transporter = nodemailer.createTransport({
 class contact_controller {
     async send_message(req, res) {
         try {
-            const { name, email, content } = req.body;
+            const { name, email, content, projectType = '' } = req.body;
 
             if (!name || !email || !content) {
                 return ApiResponse.error(res, 'Name, email and message are required', 400);
@@ -25,7 +25,7 @@ class contact_controller {
 
             // stored first so the message (and the Contacts KPI) survives a
             // mail outage
-            await ContactMessage.create({ name, email, content });
+            await ContactMessage.create({ name, email, projectType, content });
 
             const mailOptions = {
                 from: `"${name} (${email})" <${process.env.EMAIL_ADDRESS}>`,
@@ -37,6 +37,7 @@ class contact_controller {
 
 Name: ${name}
 Email: ${email}
+Project type: ${projectType || '—'}
 Message: ${content}
     `,
             };

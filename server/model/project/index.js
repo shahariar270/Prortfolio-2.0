@@ -33,6 +33,13 @@ const project_schema = new mongoose.Schema(
             default: '',
             trim: true,
         },
+        // short card copy shown on the portfolio's project cards; the full
+        // case study stays in `description`
+        problem: { type: String, default: '', trim: true, maxlength: 300 },
+        solution: { type: String, default: '', trim: true, maxlength: 300 },
+        contribution: { type: String, default: '', trim: true, maxlength: 300 },
+        // label for the liveDemo link, e.g. "Published on npm"
+        evidence: { type: String, default: '', trim: true, maxlength: 80 },
         technologies: {
             type: [String],
             default: [],

@@ -47,19 +47,16 @@ const fallbackIconFor = (group = '') => {
     return fallbackIcons.code
 }
 
-const groupSkills = (skills) => {
-    const order = []
-    const grouped = {}
-    skills.forEach((skill) => {
-        if (!grouped[skill.group]) {
-            grouped[skill.group] = []
-            order.push(skill.group)
-        }
-        grouped[skill.group].push(skill)
-    })
-    return order
-        .sort((a, b) => groupRank(a) - groupRank(b))
-        .map((group) => ({ group, items: grouped[group] }))
+// Skills at or above this level (admin-adjustable) are shown as primary
+const PRIMARY_LEVEL = 80
+
+const tierSkills = (skills) => {
+    // stable sort keeps the API's order within each group
+    const ordered = [...skills].sort((a, b) => groupRank(a.group) - groupRank(b.group))
+    return [
+        { label: 'Primary', items: ordered.filter((skill) => skill.level >= PRIMARY_LEVEL) },
+        { label: 'Supporting', items: ordered.filter((skill) => !(skill.level >= PRIMARY_LEVEL)) },
+    ].filter((tier) => tier.items.length > 0)
 }
 
 export const Skills = () => {
@@ -72,7 +69,7 @@ export const Skills = () => {
         dispatch(fetchSkills())
     }, [dispatch])
 
-    const categories = groupSkills(skills)
+    const tiers = tierSkills(skills)
 
     if (!loaded && status !== 'failed') {
         return (
@@ -101,18 +98,18 @@ export const Skills = () => {
             <h3 className="st-editorial__subheading">Technologies I Work With</h3>
 
             {status === 'failed' && <p className="st-editorial__skills-status">Couldn't load skills — try again shortly.</p>}
-            {status !== 'failed' && categories.length === 0 && (
+            {status !== 'failed' && tiers.length === 0 && (
                 <p className="st-editorial__skills-status">No skills added yet.</p>
             )}
 
             <div className="st-editorial__skills-list">
-                {categories.map((cat) => (
-                    <div className="st-editorial__skills-row" key={cat.group}>
+                {tiers.map((tier) => (
+                    <div className="st-editorial__skills-row" key={tier.label}>
                         <h3>
-                            {cat.group} <span>({cat.items.length})</span>
+                            {tier.label} <span>({tier.items.length})</span>
                         </h3>
                         <div className="st-editorial__skills-chips">
-                            {cat.items.map((skill) => (
+                            {tier.items.map((skill) => (
                                 <span
                                     key={skill._id}
                                     className="st-editorial__skill-chip"

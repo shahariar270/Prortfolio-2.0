@@ -61,6 +61,10 @@ export const Projects = ({ onError, onNotify }) => {
                 body.append('category', draft.category)
                 body.append('type', draft.type)
                 body.append('description', draft.description)
+                body.append('problem', draft.problem || '')
+                body.append('solution', draft.solution || '')
+                body.append('contribution', draft.contribution || '')
+                body.append('evidence', draft.evidence || '')
                 technologies.forEach((tech) => body.append('technologies', tech))
                 body.append('liveDemo', draft.liveDemo)
                 body.append('image', draft.imageFile)
@@ -73,6 +77,10 @@ export const Projects = ({ onError, onNotify }) => {
                     category: draft.category,
                     type: draft.type,
                     description: draft.description,
+                    problem: draft.problem || '',
+                    solution: draft.solution || '',
+                    contribution: draft.contribution || '',
+                    evidence: draft.evidence || '',
                     technologies,
                     liveDemo: draft.liveDemo,
                     seoTitle: draft.seoTitle || '',

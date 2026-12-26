@@ -31,6 +31,10 @@ export const ProjectEditor = ({ mode, project, categories = [], onSave, onCancel
         category: initialCategory,
         type: project?.type || '',
         description: project?.description || '',
+        problem: project?.problem || '',
+        solution: project?.solution || '',
+        contribution: project?.contribution || '',
+        evidence: project?.evidence || '',
         // stored as an array — comma-joined for editing
         technologies: (project?.technologies || []).join(', '),
         liveDemo: project?.liveDemo || '',
@@ -245,6 +249,45 @@ export const ProjectEditor = ({ mode, project, categories = [], onSave, onCancel
                                 onChange={(e) => patch({ liveDemo: e.target.value })}
                                 placeholder="https://…  (leave blank if there isn't one)"
                             />
+                        </label>
+                        <label className="st-admin__field">
+                            <span>Evidence link label</span>
+                            <input
+                                value={draft.evidence}
+                                onChange={(e) => patch({ evidence: e.target.value })}
+                                placeholder="e.g. Published on npm  (defaults to “Live Demo”)"
+                            />
+                        </label>
+                    </div>
+
+                    <div className="st-admin__card">
+                        <h3 style={{ fontSize: '0.95rem', marginBottom: '12px', fontWeight: 600 }}>Project card</h3>
+                        <label className="st-admin__field">
+                            <span>Problem</span>
+                            <textarea
+                                value={draft.problem}
+                                onChange={(e) => patch({ problem: e.target.value })}
+                                placeholder="One sentence: what problem does it address?"
+                                rows={2}
+                            ></textarea>
+                        </label>
+                        <label className="st-admin__field">
+                            <span>Solution</span>
+                            <textarea
+                                value={draft.solution}
+                                onChange={(e) => patch({ solution: e.target.value })}
+                                placeholder="One sentence: what was built?"
+                                rows={2}
+                            ></textarea>
+                        </label>
+                        <label className="st-admin__field">
+                            <span>My contribution</span>
+                            <textarea
+                                value={draft.contribution}
+                                onChange={(e) => patch({ contribution: e.target.value })}
+                                placeholder="One sentence: what did you do?"
+                                rows={2}
+                            ></textarea>
                         </label>
                     </div>
 

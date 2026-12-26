@@ -1,9 +1,22 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import { fetchPublicPosts } from '../../../store/slices/postsSlice'
 import Skeleton from '@Component/Skeleton'
 import ImageFallback from '@Component/ImageFallback'
+import { featuredInsightSlugs } from '../content'
+
+const FEATURED_COUNT = 3
+
+// featured slugs first (in their listed order), then everything else in the
+// API's order; unknown or missing slugs are simply skipped
+const orderPosts = (posts) => {
+    const rank = (post) => {
+        const index = featuredInsightSlugs.indexOf(post.slug)
+        return index === -1 ? featuredInsightSlugs.length : index
+    }
+    return [...posts].sort((a, b) => rank(a) - rank(b))
+}
 
 const formatDate = (iso) =>
     iso
@@ -15,6 +28,7 @@ export const Blog = () => {
     const posts = useSelector((state) => state.posts.publicItems)
     const status = useSelector((state) => state.posts.publicStatus)
     const loaded = useSelector((state) => state.posts.publicLoaded)
+    const [showAll, setShowAll] = useState(false)
 
     useEffect(() => {
         dispatch(fetchPublicPosts())
@@ -55,7 +69,7 @@ export const Blog = () => {
             )}
 
             <div className="st-editorial__blog-list">
-                {posts.map((post) => (
+                {orderPosts(posts).slice(0, showAll ? undefined : FEATURED_COUNT).map((post) => (
                     <article className="st-editorial__blog-item" key={post._id}>
                         <Link className="st-editorial__blog-row" to={`/blog/${post.slug}`}>
                             {post.image ? (
@@ -78,6 +92,17 @@ export const Blog = () => {
                     </article>
                 ))}
             </div>
+
+            {posts.length > FEATURED_COUNT && (
+                <button
+                    type="button"
+                    className="st-editorial__btn st-editorial__btn--ghost st-editorial__blog-more"
+                    onClick={() => setShowAll((value) => !value)}
+                    aria-expanded={showAll}
+                >
+                    {showAll ? 'Show fewer insights' : `View All Insights (${posts.length})`}
+                </button>
+            )}
         </section>
     )
 }

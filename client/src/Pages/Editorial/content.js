@@ -1,9 +1,8 @@
-// Static copy for the parts that aren't admin-editable (Services and How I
-// Work, plus the hero trust indicators and the About "What drives my work"
-// list and closing line). Hero/About/Contact
-// text, experience, skills and projects live in the database instead.
-
-export const GITHUB_URL = 'https://github.com/shahariar270'
+// Static copy for the parts that aren't admin-editable (Services and the How
+// I Work timeline, the hero trust indicators, the About "What drives my work"
+// list and closing line, featured insights and contact project types).
+// Hero/About/Contact text, experience, skills and projects live in the
+// database instead.
 
 export const trustIndicators = [
     'Full-Stack Development',
@@ -25,102 +24,67 @@ export const aboutDrives = [
 
 export const services = [
     {
-        title: 'Custom Web Application Development',
-        description: 'Building tailored web applications around specific business workflows and requirements.',
+        title: 'Custom Web Applications',
+        description: 'Business applications built around your workflows — from MVP to full product.',
         deliverables: [
-            'Custom business applications',
-            'SaaS platforms and MVPs',
-            'Admin dashboards',
-            'CRM and management systems',
-            'User authentication and role-based access',
-            'Responsive application interfaces',
+            'Business apps, SaaS products and MVPs',
+            'Admin dashboards and CRM systems',
+            'Authentication and role-based access',
+            'React / Next.js frontends with Express.js APIs',
         ],
     },
     {
         title: 'AI Integration & Automation',
-        description: 'Integrating practical AI capabilities into existing applications and new software products.',
+        description: 'Practical AI features and automation added to new or existing software.',
         deliverables: [
             'LLM API integration',
             'AI-powered business workflows',
-            'Intelligent document processing',
-            'Data extraction and classification',
-            'AI-assisted application features',
+            'Document processing and data extraction',
             'Custom automation systems',
         ],
     },
     {
-        title: 'Full-Stack Development',
-        description: 'Developing complete web applications across frontend, backend, APIs, and databases.',
-        deliverables: [
-            'React and Next.js applications',
-            'Express.js backend development',
-            'REST API development',
-            'Database integration',
-            'Authentication systems',
-            'Application architecture',
-        ],
-    },
-    {
         title: 'WordPress & PHP Development',
-        description: 'Building and extending WordPress-based products and business solutions.',
+        description: 'Custom functionality and plugins for WordPress-based products.',
         deliverables: [
-            'Custom WordPress functionality',
             'Plugin development',
+            'Custom WordPress functionality',
             'React and PHP integration',
-            'API integrations',
-            'Existing website improvements',
             'Maintenance and troubleshooting',
         ],
     },
     {
-        title: 'API & System Integration',
-        description: 'Connecting applications, services, and business tools through reliable integrations.',
+        title: 'Integration & Improvement',
+        description: 'Connecting systems, and improving software that already exists.',
         deliverables: [
-            'Third-party API integration',
-            'Backend service integration',
-            'Data synchronization',
-            'Authentication integration',
-            'Webhook-based workflows',
-            'Integration troubleshooting',
-        ],
-    },
-    {
-        title: 'Existing Application Improvement',
-        description: 'Improving existing software through technical analysis and targeted development.',
-        deliverables: [
-            'Bug investigation and resolution',
-            'Backend improvements',
-            'Performance optimization',
-            'Security-focused improvements',
-            'Code refactoring',
-            'Feature development',
+            'Third-party API and webhook integration',
+            'Data synchronization between services',
+            'Bug fixing and performance optimization',
+            'Refactoring and new feature development',
         ],
     },
 ]
 
 export const processSteps = [
-    {
-        title: 'Understand',
-        description: 'Understand the business requirements, existing challenges, users, and desired outcomes.',
-    },
-    {
-        title: 'Plan',
-        description: 'Define the solution, technical architecture, development scope, and implementation priorities.',
-    },
-    {
-        title: 'Design',
-        description: 'Create intuitive interfaces and user experiences aligned with actual workflows.',
-    },
-    {
-        title: 'Develop',
-        description: 'Build the frontend, backend, APIs, database integrations, and required functionality.',
-    },
-    {
-        title: 'Test & Improve',
-        description: 'Validate functionality, handle edge cases, troubleshoot issues, and improve reliability.',
-    },
-    {
-        title: 'Deploy & Support',
-        description: 'Prepare the application for deployment and provide agreed maintenance and improvements.',
-    },
+    { title: 'Understand', description: 'Requirements, users and goals' },
+    { title: 'Plan', description: 'Architecture, scope and priorities' },
+    { title: 'Design', description: 'Interfaces that fit the workflow' },
+    { title: 'Develop', description: 'Frontend, backend, APIs and data' },
+    { title: 'Test & Improve', description: 'Edge cases, fixes and reliability' },
+    { title: 'Deploy & Support', description: 'Launch and agreed maintenance' },
+]
+
+// shown first in Insights, in this order; other posts sit behind "View All Insights"
+export const featuredInsightSlugs = [
+    'core-engineering-vs-ai-context',
+    'claude-code-git-worktree-the-workflow-that-made-multi-task-development-easier',
+    'understanding-react-reconciliation-the-performance-boss',
+]
+
+export const projectTypes = [
+    'Custom Web Application',
+    'AI Integration & Automation',
+    'WordPress & PHP Development',
+    'Integration or Improvement',
+    'Something else',
 ]

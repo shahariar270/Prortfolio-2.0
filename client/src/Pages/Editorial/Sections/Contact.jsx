@@ -3,6 +3,7 @@ import { Field, Form, Formik } from 'formik'
 import { useDispatch, useSelector } from 'react-redux'
 import { API_URL } from '../../../config/api'
 import { fetchContent } from '../../../store/slices/contentSlice'
+import { projectTypes } from '../content'
 
 export const Contact = () => {
     const dispatch = useDispatch()
@@ -73,17 +74,45 @@ export const Contact = () => {
                         ))}
                     </div>
                 </div>
-                <Formik initialValues={{ name: '', email: '', content: '' }} onSubmit={handleSubmit}>
+                <Formik initialValues={{ name: '', email: '', projectType: '', content: '' }} onSubmit={handleSubmit}>
                     <Form className="st-editorial__contact-form">
-                        <Field as="input" name="name" placeholder="Your Name" aria-label="Your Name" required />
-                        <Field as="input" type="email" name="email" placeholder="Work Email" aria-label="Work Email" required />
-                        <Field
-                            as="textarea"
-                            name="content"
-                            placeholder="Tell me about the problem, product idea, or application you want to improve…"
-                            aria-label="Project details"
-                            required
-                        />
+                        <label className="st-editorial__contact-field">
+                            <span>Your Name</span>
+                            <Field as="input" name="name" placeholder="Jane Doe" autoComplete="name" required />
+                        </label>
+                        <label className="st-editorial__contact-field">
+                            <span>Business Email</span>
+                            <Field
+                                as="input"
+                                type="email"
+                                name="email"
+                                placeholder="you@company.com"
+                                autoComplete="email"
+                                required
+                            />
+                        </label>
+                        <label className="st-editorial__contact-field">
+                            <span>Project Type</span>
+                            <Field as="select" name="projectType" required>
+                                <option value="" disabled>
+                                    Select a project type
+                                </option>
+                                {projectTypes.map((type) => (
+                                    <option key={type} value={type}>
+                                        {type}
+                                    </option>
+                                ))}
+                            </Field>
+                        </label>
+                        <label className="st-editorial__contact-field">
+                            <span>Project Details</span>
+                            <Field
+                                as="textarea"
+                                name="content"
+                                placeholder="Tell me about the problem, product idea, or application you want to improve…"
+                                required
+                            />
+                        </label>
                         <button type="submit">Discuss Your Project</button>
                     </Form>
                 </Formik>

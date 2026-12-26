@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { fetchContent } from '../../../store/slices/contentSlice'
 import Skeleton from '@Component/Skeleton'
 import defaultHeroImg from '../../../assets/images/home.jpg'
-import { GITHUB_URL, trustIndicators } from '../content'
+import { trustIndicators } from '../content'
 
 // cycles through `roles` one at a time, admin-editable via the Content form
 const RotatingRoles = ({ roles }) => {
@@ -49,10 +49,8 @@ const renderHeadline = (headline, highlight) => {
 export const Hero = ({ onSeeWork, onDiscuss }) => {
     const dispatch = useDispatch()
     const hero = useSelector((state) => state.content.hero)
-    const social = useSelector((state) => state.content.contact?.social)
     const loaded = useSelector((state) => state.content.heroLoaded || state.content.loaded)
     const status = useSelector((state) => state.content.heroStatus)
-    const githubUrl = social?.find((item) => /github/i.test(item.label))?.href || GITHUB_URL
 
     useEffect(() => {
         dispatch(fetchContent())
@@ -98,14 +96,6 @@ export const Hero = ({ onSeeWork, onDiscuss }) => {
                             <button type="button" className="st-editorial__btn st-editorial__btn--ghost" onClick={onSeeWork}>
                                 Explore My Work ↓
                             </button>
-                            <a
-                                href={githubUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="st-editorial__btn st-editorial__btn--accent"
-                            >
-                                View GitHub ↗
-                            </a>
                         </div>
                     </div>
                 </div>

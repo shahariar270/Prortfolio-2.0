@@ -56,7 +56,7 @@ class project_controller {
 
     async create_project(req, res) {
         try {
-            const { label, category, type, description, technologies, liveDemo, image, seoTitle, seoDescription, tags } = req.body;
+            const { label, category, type, description, problem, solution, contribution, evidence, technologies, liveDemo, image, seoTitle, seoDescription, tags } = req.body;
             const user_id = req.user.id;
 
             if (!label || !category) {
@@ -75,6 +75,10 @@ class project_controller {
                 category,
                 type,
                 description,
+                problem: problem || '',
+                solution: solution || '',
+                contribution: contribution || '',
+                evidence: evidence || '',
                 technologies: to_array(technologies) || [],
                 liveDemo,
                 image: image_url,
@@ -93,7 +97,7 @@ class project_controller {
     async update_project(req, res) {
         try {
             const { id } = req.params;
-            const { label, category, type, description, technologies, liveDemo, image, seoTitle, seoDescription, tags } = req.body;
+            const { label, category, type, description, problem, solution, contribution, evidence, technologies, liveDemo, image, seoTitle, seoDescription, tags } = req.body;
 
             const project = await Project.findById(id);
             if (!project) {
@@ -107,6 +111,10 @@ class project_controller {
             if (category !== undefined) project.category = category;
             if (type !== undefined) project.type = type;
             if (description !== undefined) project.description = description;
+            if (problem !== undefined) project.problem = problem;
+            if (solution !== undefined) project.solution = solution;
+            if (contribution !== undefined) project.contribution = contribution;
+            if (evidence !== undefined) project.evidence = evidence;
             if (technologies !== undefined) project.technologies = to_array(technologies);
             if (liveDemo !== undefined) project.liveDemo = liveDemo;
             if (req.file) {

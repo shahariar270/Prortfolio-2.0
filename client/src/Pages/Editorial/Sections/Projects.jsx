@@ -32,6 +32,15 @@ const getProjectExcerpt = (project) => {
         .trim()
 }
 
+// Problem / Solution / Contribution card copy; projects without it fall back
+// to the excerpt from their description
+const cardFacts = (project) =>
+    [
+        ['Problem', project.problem],
+        ['Solution', project.solution],
+        ['My role', project.contribution],
+    ].filter(([, text]) => text?.trim())
+
 export const Projects = () => {
     const dispatch = useDispatch()
     const [tab, setTab] = useState('all')
@@ -137,7 +146,18 @@ export const Projects = () => {
                                 <h3 className="st-editorial__project-title">
                                     <Link to={`/project/${project.slug}`}>{project.label}</Link>
                                 </h3>
-                                {excerpt && <p className="st-editorial__project-desc">{excerpt}</p>}
+                                {cardFacts(project).length > 0 ? (
+                                    <dl className="st-editorial__project-facts">
+                                        {cardFacts(project).map(([term, text]) => (
+                                            <div key={term}>
+                                                <dt>{term}</dt>
+                                                <dd>{text}</dd>
+                                            </div>
+                                        ))}
+                                    </dl>
+                                ) : (
+                                    excerpt && <p className="st-editorial__project-desc">{excerpt}</p>
+                                )}
                                 {project.technologies?.length > 0 && (
                                     <div className="st-editorial__project-tech">
                                         {project.technologies.map((tech) => (
@@ -154,7 +174,7 @@ export const Projects = () => {
                                                 rel="noreferrer"
                                                 className="st-editorial__project-btn st-editorial__project-btn--primary"
                                             >
-                                                Live Demo ↗
+                                                {project.evidence || 'Live Demo'} ↗
                                             </a>
                                             <Link
                                                 to={`/project/${project.slug}`}

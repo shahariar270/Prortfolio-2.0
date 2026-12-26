@@ -16,6 +16,12 @@ const contact_message_schema = new mongoose.Schema(
             lowercase: true,
             maxlength: 200,
         },
+        projectType: {
+            type: String,
+            default: '',
+            trim: true,
+            maxlength: 100,
+        },
         content: {
             type: String,
             required: true,

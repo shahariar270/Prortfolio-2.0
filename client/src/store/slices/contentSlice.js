@@ -87,13 +87,13 @@ const DEFAULT_HERO = {
     status: 'Full-Stack Software Developer · Business Software · AI Integration',
     headline: 'I Build Business Software That Solves Real Problems.',
     highlight: 'Real Problems.',
-    bio: 'I help businesses turn complex workflows and technical challenges into reliable web applications, custom software systems, and practical AI-powered solutions.\n\nFrom backend architecture to user experience, I focus on building software that works reliably, scales thoughtfully, and solves meaningful problems.',
+    bio: 'I help businesses turn complex workflows into reliable web applications, custom software, and practical AI-powered solutions.',
     roles: ['Business Applications · Custom Software · AI Integration'],
     stats: [],
 }
 
 const DEFAULT_ABOUT = {
-    bio: "I'm Shahariar, a Software Developer focused on building practical web applications, business systems, and AI-powered solutions.\n\nI work with technologies such as React, Next.js, Express.js, PHP, and WordPress, with additional experience in backend engineering, APIs, databases, and application architecture.\n\nMy approach combines engineering fundamentals with business-oriented thinking. I aim to understand not only how a system should work, but also why it needs to exist and how it can create practical value.",
+    bio: "I'm Shahariar, a Full-Stack Software Developer building practical web applications, business systems, and AI-powered solutions.\n\nI work mainly with React, Next.js, Express.js, PHP, and WordPress — across frontends, backends, APIs, databases, and application architecture.\n\nI start by understanding the problem and why the system needs to exist, then build software that stays maintainable as requirements evolve.",
     experience: [
         {
             title: 'React Developer',

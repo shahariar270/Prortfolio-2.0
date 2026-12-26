@@ -24,12 +24,12 @@ export const Services = () => (
             ))}
         </div>
 
-        <div className="st-editorial__subsection">
+        <div className="st-editorial__timeline-wrap">
             <p className="st-editorial__eyebrow">How I Work</p>
-            <h3 className="st-editorial__subheading">A Practical Approach to Software Development.</h3>
-            <ol className="st-editorial__process">
+            <ol className="st-editorial__timeline">
                 {processSteps.map((step) => (
                     <li key={step.title}>
+                        <span className="st-editorial__timeline-dot" aria-hidden="true"></span>
                         <h4>{step.title}</h4>
                         <p>{step.description}</p>
                     </li>

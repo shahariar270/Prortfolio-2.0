@@ -2,6 +2,18 @@ import React, { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { fetchContent } from '../../../store/slices/contentSlice'
 
+// "GemCRM — Building React interfaces…" renders the part before the dash in
+// bold so each contribution is skimmable; plain points render as-is
+const renderPoint = (point) => {
+    const [lead, ...rest] = point.split(' — ')
+    if (!rest.length) return point
+    return (
+        <>
+            <strong>{lead}</strong> — {rest.join(' — ')}
+        </>
+    )
+}
+
 export const Experience = () => {
     const dispatch = useDispatch()
     const experience = useSelector((state) => state.content.about?.experience) || []
@@ -29,7 +41,7 @@ export const Experience = () => {
                                     <h4 className="st-editorial__experience-label">Key contributions</h4>
                                     <ul>
                                         {exp.points.map((point) => (
-                                            <li key={point}>{point}</li>
+                                            <li key={point}>{renderPoint(point)}</li>
                                         ))}
                                     </ul>
                                 </>

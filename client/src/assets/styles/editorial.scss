@@ -600,7 +600,7 @@ a {
 
     &__service-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
         gap: 18px;
     }
 
@@ -679,34 +679,59 @@ a {
         margin-top: 18px;
     }
 
-    &__process {
+    &__timeline-wrap {
+        margin-top: clamp(40px, 5vw, 64px);
+    }
+
+    // compact horizontal timeline: a line through six dots, label + one-liner
+    &__timeline {
+        position: relative;
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
-        gap: 18px;
-        margin: 0;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 16px;
+        margin: 8px 0 0 0;
         padding: 0;
         list-style: none;
 
+        &::before {
+            content: '';
+            position: absolute;
+            top: 6px;
+            left: 6px;
+            right: 6px;
+            height: 2px;
+            background: var(--border-color);
+        }
+
         li {
-            padding: 22px;
-            border-radius: 14px;
-            border: 1px solid var(--border-color);
-            background: var(--surface-muted);
+            position: relative;
+            padding-top: 26px;
         }
 
         h4 {
             @include display-font;
-            margin: 0 0 6px 0;
+            margin: 0 0 4px 0;
             color: var(--text-primary);
-            font-size: 18px;
+            font-size: 16px;
         }
 
         p {
             margin: 0;
             color: var(--text-secondary);
-            font-size: 14.5px;
-            line-height: 1.6;
+            font-size: 13.5px;
+            line-height: 1.5;
         }
+    }
+
+    &__timeline-dot {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--color-primary);
+        box-shadow: 0 0 0 4px var(--accent-soft);
     }
 
     &__about-closing {
@@ -946,6 +971,32 @@ a {
         }
     }
 
+    &__project-facts {
+        display: grid;
+        gap: 8px;
+        margin: 0;
+
+        div {
+            display: grid;
+            gap: 2px;
+        }
+
+        dt {
+            color: var(--text-primary);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        dd {
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.55;
+        }
+    }
+
     &__project-type {
         align-self: flex-start;
         max-width: 100%;
@@ -1163,6 +1214,10 @@ a {
 
     // shown in place of a post/project's image when none is set — blog rows,
     // project cards, and both detail-page hero blocks
+    &__blog-more {
+        margin-top: 28px;
+    }
+
     &__img-fallback {
         display: flex;
         align-items: center;
@@ -1488,6 +1543,7 @@ a {
         gap: 16px;
 
         input,
+        select,
         textarea {
             width: 100%;
             padding: 14px 16px;
@@ -1510,8 +1566,26 @@ a {
             }
         }
 
+        select {
+            appearance: none;
+            cursor: pointer;
+            background-image: linear-gradient(45deg, transparent 50%, rgba(255, 255, 255, 0.6) 50%),
+                linear-gradient(135deg, rgba(255, 255, 255, 0.6) 50%, transparent 50%);
+            background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50%;
+            background-size: 5px 5px;
+            background-repeat: no-repeat;
+
+            &:invalid {
+                color: rgba(255, 255, 255, 0.45);
+            }
+
+            option {
+                color: #151a2e;
+            }
+        }
+
         textarea {
-            min-height: 160px;
+            min-height: 140px;
             resize: vertical;
         }
 
@@ -1531,6 +1605,17 @@ a {
             &:hover {
                 background: #a5b4fc;
             }
+        }
+    }
+
+    &__contact-field {
+        display: grid;
+        gap: 6px;
+
+        > span {
+            color: rgba(255, 255, 255, 0.78);
+            font-size: 13px;
+            font-weight: 700;
         }
     }
 
@@ -1617,6 +1702,25 @@ a {
     }
 
     @media (max-width: 768px) {
+        // vertical timeline: line down the left, dots beside each step
+        &__timeline {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 18px;
+
+            &::before {
+                top: 6px;
+                bottom: 6px;
+                left: 6px;
+                right: auto;
+                width: 2px;
+                height: auto;
+            }
+
+            li {
+                padding: 0 0 0 30px;
+            }
+        }
+
         &__section {
             padding: 48px 20px;
         }
