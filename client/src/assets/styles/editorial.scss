@@ -840,12 +840,15 @@ a {
 
     &__projects-list {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
         gap: 24px;
         align-items: stretch;
     }
 
     &__project-card {
+        // lets long single-line content (the type badge) ellipsize instead of
+        // stretching the card past a narrow phone screen
+        min-width: 0;
         display: flex;
         flex-direction: column;
         height: 100%;
@@ -1704,20 +1707,30 @@ a {
             margin-bottom: 24px;
         }
 
+        // one swipeable row instead of tabs wrapping onto uneven lines
         &__projects-tabs {
             width: 100%;
             display: flex;
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
             gap: 8px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+
+            &::-webkit-scrollbar {
+                display: none;
+            }
         }
 
         &__tab {
+            flex-shrink: 0;
+            white-space: nowrap;
             padding: 8px 14px;
             font-size: 13px;
         }
 
         &__projects-list {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
             gap: 20px;
         }
 
@@ -1797,6 +1810,11 @@ a {
 
         &__hero {
             padding: 28px 16px 24px;
+        }
+
+        // keep the first lines clear of the fixed theme toggle (top-right, 40px)
+        &__hero-status {
+            padding-right: 44px;
         }
 
         &__about-photo {
