@@ -649,13 +649,6 @@ a {
         }
     }
 
-    &__service-num {
-        @include display-font;
-        color: var(--color-primary);
-        font-size: 14px;
-        letter-spacing: 0.06em;
-    }
-
     /* ---------- Experience ---------- */
 
     &__experience {
@@ -699,7 +692,7 @@ a {
 
         h4 {
             @include display-font;
-            margin: 6px 0 6px 0;
+            margin: 0 0 6px 0;
             color: var(--text-primary);
             font-size: 18px;
         }

@@ -1,8 +1,6 @@
 import React from 'react'
 import { processSteps, services } from '../content'
 
-const pad = (n) => String(n).padStart(2, '0')
-
 export const Services = () => (
     <section id="sec-services" className="st-editorial__section st-editorial__services">
         <p className="st-editorial__eyebrow">Services</p>
@@ -30,9 +28,8 @@ export const Services = () => (
             <p className="st-editorial__eyebrow">How I Work</p>
             <h3 className="st-editorial__subheading">A Practical Approach to Software Development.</h3>
             <ol className="st-editorial__process">
-                {processSteps.map((step, index) => (
+                {processSteps.map((step) => (
                     <li key={step.title}>
-                        <span className="st-editorial__service-num">{pad(index + 1)}</span>
                         <h4>{step.title}</h4>
                         <p>{step.description}</p>
                     </li>
