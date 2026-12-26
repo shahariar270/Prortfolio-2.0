@@ -1,5 +1,6 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
 import { api, AuthError } from '../../Pages/Admin/api'
+import { snapshot } from '../snapshot'
 
 const toErrorPayload = (err) => ({ message: err.message, isAuthError: err instanceof AuthError })
 
@@ -15,7 +16,7 @@ export const fetchContent = createAsyncThunk(
     {
         condition: (_, { getState }) => {
             const state = getState().content
-            return !state.loaded && state.contentStatus !== 'loading'
+            return (!state.loaded || state.stale) && state.contentStatus !== 'loading'
         },
     }
 )
@@ -151,23 +152,55 @@ const DEFAULT_CONTACT = {
     ],
 }
 
+// shared by fetch/update results and the build-time snapshot seed
+const applyContent = (state, c) => {
+    state.data = c
+    if (c) {
+        if (c.hero) {
+            state.hero = { ...c.hero, resumeUrl: c.resumeUrl || c.hero?.resumeUrl || state.hero?.resumeUrl || '/resume.pdf' }
+        }
+        if (c.about) {
+            state.about = c.about
+        }
+        if (c.contact) {
+            state.contact = c.contact
+        }
+        if (c.footer) {
+            state.footer = c.footer
+        }
+    }
+    state.loaded = true
+    state.heroLoaded = true
+    state.aboutLoaded = true
+    state.contactLoaded = true
+}
+
+const initialState = {
+    data: null,
+    loaded: false,
+    contentStatus: 'idle',
+    hero: DEFAULT_HERO,
+    heroLoaded: false,
+    heroStatus: 'idle',
+    about: DEFAULT_ABOUT,
+    aboutLoaded: false,
+    aboutStatus: 'idle',
+    contact: DEFAULT_CONTACT,
+    footer: '© 2026 Shahariar — built with React, MERN & AI copilots.',
+    contactLoaded: false,
+    contactStatus: 'idle',
+    stale: false,
+}
+
+// snapshot content is shown straight away, then refreshed by fetchContent
+if (snapshot.content) {
+    applyContent(initialState, snapshot.content)
+    initialState.stale = true
+}
+
 const contentSlice = createSlice({
     name: 'content',
-    initialState: {
-        data: null,
-        loaded: false,
-        contentStatus: 'idle',
-        hero: DEFAULT_HERO,
-        heroLoaded: false,
-        heroStatus: 'idle',
-        about: DEFAULT_ABOUT,
-        aboutLoaded: false,
-        aboutStatus: 'idle',
-        contact: DEFAULT_CONTACT,
-        footer: '© 2026 Shahariar — built with React, MERN & AI copilots.',
-        contactLoaded: false,
-        contactStatus: 'idle',
-    },
+    initialState,
     reducers: {},
     extraReducers: (builder) => {
         builder
@@ -178,36 +211,20 @@ const contentSlice = createSlice({
                 if (!state.contactLoaded) state.contactStatus = 'loading'
             })
             .addCase(fetchContent.fulfilled, (state, action) => {
-                const c = action.payload
-                state.data = c
-                if (c) {
-                    if (c.hero) {
-                        state.hero = { ...c.hero, resumeUrl: c.resumeUrl || c.hero?.resumeUrl || state.hero?.resumeUrl || '/resume.pdf' }
-                    }
-                    if (c.about) {
-                        state.about = c.about
-                    }
-                    if (c.contact) {
-                        state.contact = c.contact
-                    }
-                    if (c.footer) {
-                        state.footer = c.footer
-                    }
-                }
-                state.loaded = true
-                state.heroLoaded = true
-                state.aboutLoaded = true
-                state.contactLoaded = true
+                applyContent(state, action.payload)
+                state.stale = false
                 state.contentStatus = 'succeeded'
                 state.heroStatus = 'succeeded'
                 state.aboutStatus = 'succeeded'
                 state.contactStatus = 'succeeded'
             })
             .addCase(fetchContent.rejected, (state) => {
-                state.contentStatus = 'failed'
-                state.heroStatus = 'failed'
-                state.aboutStatus = 'failed'
-                state.contactStatus = 'failed'
+                // keep showing the snapshot rather than an error
+                const status = state.stale ? 'succeeded' : 'failed'
+                state.contentStatus = status
+                state.heroStatus = status
+                state.aboutStatus = status
+                state.contactStatus = status
             })
             .addCase(fetchHeroContent.pending, (state) => {
                 state.heroStatus = 'loading'
@@ -252,26 +269,8 @@ const contentSlice = createSlice({
                 state.contactStatus = 'failed'
             })
             .addCase(updateContent.fulfilled, (state, action) => {
-                const c = action.payload
-                state.data = c
-                if (c) {
-                    if (c.hero) {
-                        state.hero = { ...c.hero, resumeUrl: c.resumeUrl || c.hero?.resumeUrl || state.hero?.resumeUrl || '/resume.pdf' }
-                    }
-                    if (c.about) {
-                        state.about = c.about
-                    }
-                    if (c.contact) {
-                        state.contact = c.contact
-                    }
-                    if (c.footer) {
-                        state.footer = c.footer
-                    }
-                }
-                state.loaded = true
-                state.heroLoaded = true
-                state.aboutLoaded = true
-                state.contactLoaded = true
+                applyContent(state, action.payload)
+                state.stale = false
             })
     },
 })

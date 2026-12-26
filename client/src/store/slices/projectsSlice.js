@@ -1,5 +1,6 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
 import { api, AuthError } from '../../Pages/Admin/api'
+import { snapshot, hasItems } from '../snapshot'
 
 const toErrorPayload = (err) => ({ message: err.message, isAuthError: err instanceof AuthError })
 
@@ -17,7 +18,7 @@ export const fetchProjects = createAsyncThunk(
         condition: (force, { getState }) => {
             if (force) return true
             const state = getState().projects
-            return !state.loaded && state.status !== 'loading'
+            return (!state.loaded || state.stale) && state.status !== 'loading'
         },
     }
 )
@@ -87,8 +88,9 @@ const DEFAULT_PROJECTS = [
 const projectsSlice = createSlice({
     name: 'projects',
     initialState: {
-        items: [],
-        loaded: false,
+        items: hasItems(snapshot.projects) ? snapshot.projects : [],
+        loaded: hasItems(snapshot.projects),
+        stale: hasItems(snapshot.projects),
         status: 'idle',
         error: null,
     },
@@ -102,10 +104,12 @@ const projectsSlice = createSlice({
             .addCase(fetchProjects.fulfilled, (state, action) => {
                 state.items = Array.isArray(action.payload) && action.payload.length > 0 ? action.payload : DEFAULT_PROJECTS
                 state.loaded = true
+                state.stale = false
                 state.status = 'succeeded'
             })
             .addCase(fetchProjects.rejected, (state, action) => {
-                state.status = 'failed'
+                // keep showing the snapshot rather than an error
+                state.status = state.stale ? 'succeeded' : 'failed'
                 state.error = action.payload?.message
                 if (state.items.length === 0) {
                     state.items = DEFAULT_PROJECTS

@@ -1,5 +1,6 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
 import { api, AuthError } from '../../Pages/Admin/api'
+import { snapshot, hasItems } from '../snapshot'
 
 const toErrorPayload = (err) => ({ message: err.message, isAuthError: err instanceof AuthError })
 
@@ -13,7 +14,12 @@ export const fetchPublicPosts = createAsyncThunk(
             return rejectWithValue(toErrorPayload(err))
         }
     },
-    { condition: (_, { getState }) => !getState().posts.publicLoaded && getState().posts.publicStatus !== 'loading' }
+    {
+        condition: (_, { getState }) => {
+            const state = getState().posts
+            return (!state.publicLoaded || state.publicStale) && state.publicStatus !== 'loading'
+        },
+    }
 )
 
 // Fetch all posts (published & draft) for admin
@@ -68,8 +74,9 @@ const postsSlice = createSlice({
     initialState: {
         items: [],
         loaded: false,
-        publicItems: [],
-        publicLoaded: false,
+        publicItems: hasItems(snapshot.posts) ? snapshot.posts : [],
+        publicLoaded: hasItems(snapshot.posts),
+        publicStale: hasItems(snapshot.posts),
         publicStatus: 'idle',
     },
     reducers: {},
@@ -81,10 +88,12 @@ const postsSlice = createSlice({
             .addCase(fetchPublicPosts.fulfilled, (state, action) => {
                 state.publicItems = action.payload
                 state.publicLoaded = true
+                state.publicStale = false
                 state.publicStatus = 'succeeded'
             })
             .addCase(fetchPublicPosts.rejected, (state) => {
-                state.publicStatus = 'failed'
+                // keep showing the snapshot rather than an error
+                state.publicStatus = state.publicStale ? 'succeeded' : 'failed'
             })
             .addCase(fetchPosts.fulfilled, (state, action) => {
                 state.items = action.payload

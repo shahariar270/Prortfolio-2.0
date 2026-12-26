@@ -1,9 +1,11 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
 import { api, AuthError } from '../../Pages/Admin/api'
+import { snapshot, hasItems } from '../snapshot'
 
 const toErrorPayload = (err) => ({ message: err.message, isAuthError: err instanceof AuthError })
 
 // condition-gated: if skills are already cached, dispatching this is a no-op
+// (snapshot-seeded skills are `stale`, so they still get refreshed once)
 export const fetchSkills = createAsyncThunk(
     'skills/fetchSkills',
     async (_, { rejectWithValue }) => {
@@ -13,7 +15,12 @@ export const fetchSkills = createAsyncThunk(
             return rejectWithValue(toErrorPayload(err))
         }
     },
-    { condition: (_, { getState }) => !getState().skills.loaded && getState().skills.status !== 'loading' }
+    {
+        condition: (_, { getState }) => {
+            const state = getState().skills
+            return (!state.loaded || state.stale) && state.status !== 'loading'
+        },
+    }
 )
 
 export const adjustSkillLevel = createAsyncThunk(
@@ -52,7 +59,9 @@ export const deleteSkill = createAsyncThunk(
 
 const skillsSlice = createSlice({
     name: 'skills',
-    initialState: { items: [], loaded: false, status: 'idle' },
+    initialState: hasItems(snapshot.skills)
+        ? { items: snapshot.skills, loaded: true, stale: true, status: 'idle' }
+        : { items: [], loaded: false, stale: false, status: 'idle' },
     reducers: {},
     extraReducers: (builder) => {
         builder
@@ -62,10 +71,12 @@ const skillsSlice = createSlice({
             .addCase(fetchSkills.fulfilled, (state, action) => {
                 state.items = action.payload
                 state.loaded = true
+                state.stale = false
                 state.status = 'succeeded'
             })
             .addCase(fetchSkills.rejected, (state) => {
-                state.status = 'failed'
+                // keep showing the snapshot rather than an error
+                state.status = state.stale ? 'succeeded' : 'failed'
             })
             .addCase(adjustSkillLevel.fulfilled, (state, action) => {
                 const index = state.items.findIndex((skill) => skill._id === action.payload._id)
